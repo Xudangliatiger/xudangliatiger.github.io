@@ -532,7 +532,7 @@ Harbin, Heilongjiang, P. R. China
 
   <div class="paper-card">
     <div class="card-content">
-    <h4>HPT: Hierarchical Pixel Transformers for Native Pixel Generation</h4>
+    <h4>Nothing but Pixels for Image Generation</h4>
     <div class="authors"> <strong>Dongli Xu</strong>, Matthew B. Blaschko</div>
     <div class="venue">Will be released soon!</div>
     </div>
