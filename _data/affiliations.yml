@@ -1,0 +1,9 @@
+# Sidebar affiliation list (shown under the avatar)
+- name: KU Leuven
+  role: Ph.D. student, ESAT-PSI
+  logo: /img/affiliations/kuleuven.png
+  url: https://www.esat.kuleuven.be/psi/
+- name: The University of Sydney
+  role: MS, Computer Science
+  logo: /img/affiliations/usyd.png
+  url: https://www.sydney.edu.au/
