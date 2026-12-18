@@ -513,6 +513,27 @@
   body > .container > .row > .sidebar-container { width: 24%; margin-left: 3%; }
   body > .container > .row > .postlist-container .post-container { padding-right: 2%; }
 }
+
+/* diamond card: same white card as the others, but with a prismatic (ice blue / violet / pink) glow instead of gold;
+   on hover the glow colours rotate slowly around the card */
+.post-container .paper-card.diamond-card {
+  box-shadow: -10px 6px 30px rgba(125, 211, 252, 0.28), 10px 6px 30px rgba(244, 114, 182, 0.22),
+              0 10px 34px rgba(167, 139, 250, 0.22), 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.post-container .paper-card.diamond-card:hover {
+  /* same pastel prism as the Visual Autoregression label, lightened for body text, flowing left -> right */
+  background-image: linear-gradient(90deg, #eef9ff 0%, #f6f0ff 17%, #fff0f7 33%, #fffaea 50%, #edfdf3 67%, #ecf5ff 83%, #eef9ff 100%);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: diamond-glow 4s linear infinite, diamond-flow 6s linear infinite;
+}
+@keyframes diamond-flow { from { background-position: 0% 50%; } to { background-position: -200% 50%; } }
+@keyframes diamond-glow {
+  0%, 100% { box-shadow: -12px 8px 40px rgba(125, 211, 252, 0.42), 12px 8px 40px rgba(244, 114, 182, 0.34), 0 14px 44px rgba(167, 139, 250, 0.32), 0 6px 15px rgba(0, 0, 0, 0.08); }
+  33%      { box-shadow: -12px 8px 40px rgba(167, 139, 250, 0.42), 12px 8px 40px rgba(125, 211, 252, 0.34), 0 14px 44px rgba(252, 211, 77, 0.26), 0 6px 15px rgba(0, 0, 0, 0.08); }
+  66%      { box-shadow: -12px 8px 40px rgba(244, 114, 182, 0.42), 12px 8px 40px rgba(110, 231, 183, 0.32), 0 14px 44px rgba(125, 211, 252, 0.32), 0 6px 15px rgba(0, 0, 0, 0.08); }
+}
+@media (prefers-reduced-motion: reduce) { .post-container .paper-card.diamond-card:hover { animation: none; } }
 </style>
 
 
@@ -635,7 +656,7 @@ Harbin, Heilongjiang, P. R. China
 <details class="pub-fold is-open" open>
 <summary class="pub-category tier-diamond">Visual Autoregression <small>(2025 – present)</small><span class="fold-hint" data-show="Show 3 papers" data-hide="Hide"></span></summary>
 <div class="pub-fold-body">
-  <div class="paper-card gold-card">
+  <div class="paper-card diamond-card">
     <div class="card-content">
     <h4>Nothing but Pixels for Image Generation</h4>
     <div class="authors"> <strong>Dongli Xu</strong>, Matthew B. Blaschko</div>
