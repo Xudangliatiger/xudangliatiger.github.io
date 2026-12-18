@@ -332,21 +332,184 @@
   padding: 8px 20px 10px;  /* optical centering: lowercase text sits low */
   line-height: 1.2;
   border-radius: 999px;
-  background: rgba(0, 113, 227, 0.08);
-  border: 1px solid rgba(0, 113, 227, 0.22);
-  color: #0058b0;
+  background: var(--pill-bg, rgba(0, 113, 227, 0.08));
+  border: 1px solid var(--pill-border, rgba(0, 113, 227, 0.22));
+  color: var(--pill-text, #0058b0);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 .post-container h2 + h3.pub-category { margin-top: 18px; }
+.post-container h3.pub-category {
+  position: relative;
+  transition: background 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease,
+              transform 0.45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.post-container h3.pub-category:hover {
+  background: var(--pill-bg-hover, rgba(0, 113, 227, 0.14));
+  border-color: var(--pill-border-hover, rgba(0, 113, 227, 0.5));
+  box-shadow: 0 8px 22px var(--pill-glow, rgba(0, 113, 227, 0.22)), 0 0 0 4px var(--pill-ring, rgba(0, 113, 227, 0.06));
+  transform: translateY(-2px) scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-container h3.pub-category { transition: none; }
+  .post-container h3.pub-category:hover { transform: none; }
+}
 .post-container .pub-note { margin: -4px 0 0; color: #6e6e73; font-size: 15px; }
 .post-container .pub-note + h3.pub-category { margin-top: 18px; }
+.post-container .pub-fold { margin: 0; }
+.post-container .pub-fold > summary.pub-category {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 44px 0 32px;
+  padding: 8px 20px 10px;
+  line-height: 1.2;
+  border-radius: 999px;
+  background: var(--pill-bg, rgba(0, 113, 227, 0.08));
+  border: 1px solid var(--pill-border, rgba(0, 113, 227, 0.22));
+  color: var(--pill-text, #0058b0);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.post-container .pub-fold > summary.pub-category::-webkit-details-marker { display: none; }
+.post-container .pub-fold > summary.pub-category::after {
+  content: "";
+  width: 7px; height: 7px;
+  margin-left: 4px;
+  border-right: 2px solid var(--pill-text, #0058b0);
+  border-bottom: 2px solid var(--pill-text, #0058b0);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.post-container .pub-fold[open] > summary.pub-category::after { transform: translateY(1px) rotate(-135deg); }
+.post-container .pub-fold > summary.pub-category {
+  position: relative;
+  transition: background 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease,
+              transform 0.45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.post-container .pub-fold > summary.pub-category:hover {
+  background: var(--pill-bg-hover, rgba(0, 113, 227, 0.14));
+  border-color: var(--pill-border-hover, rgba(0, 113, 227, 0.5));
+  box-shadow: 0 8px 22px var(--pill-glow, rgba(0, 113, 227, 0.22)), 0 0 0 4px var(--pill-ring, rgba(0, 113, 227, 0.06));
+  transform: translateY(-2px) scale(1.04);
+}
+.post-container .pub-fold > summary.pub-category:active { transform: translateY(0) scale(0.97); transition-duration: 0.12s; }
+.post-container .pub-fold:not(.is-open) > summary.pub-category:hover::after { animation: fold-nudge 0.8s cubic-bezier(.34, 1.56, .64, 1) infinite; }
+@keyframes fold-nudge { 0%,100% { transform: translateY(-2px) rotate(45deg); } 50% { transform: translateY(2px) rotate(45deg); } }
+.post-container .pub-category { isolation: isolate; }
+.post-container .pub-category .tier-shine {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: -1;
+}
+.post-container .pub-category .tier-shine::before {
+  content: ""; position: absolute; top: -20%; left: -60%; width: 45%; height: 140%;
+  background: linear-gradient(100deg, transparent 0%, var(--shine, rgba(255,255,255,0.95)) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: tier-shine var(--shine-period, 5s) ease-in-out 1s infinite;
+}
+.post-container .pub-fold.is-open .tier-shine::before { animation-play-state: paused; opacity: 0; }
+.post-container .pub-category:hover .tier-shine::before { animation: none; opacity: 0; }  /* hover: shine hands over to stars + tier skin */
+@keyframes tier-shine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+.fold-spark {
+  position: absolute; pointer-events: none; z-index: 5; line-height: 1; font-weight: 400;
+  text-shadow: 0 0 6px currentColor; will-change: transform, opacity;
+}
+.post-container .pub-fold .fold-hint {
+  font-size: 12px; font-weight: 500; color: var(--pill-text, #0071e3); opacity: 0.85;
+  padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--pill-border, rgba(0, 113, 227, 0.25));
+}
+.post-container .pub-fold .fold-hint::before { content: attr(data-show); }
+.post-container .pub-fold.is-open .fold-hint::before { content: attr(data-hide); }
+.post-container .pub-fold > summary.pub-category.fold-pulse { animation: fold-pulse 1.4s ease-out 2; }
+@keyframes fold-pulse {
+  0% { box-shadow: 0 0 0 0 var(--pill-glow, rgba(0, 113, 227, 0.35)); }
+  100% { box-shadow: 0 0 0 12px rgba(0, 113, 227, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-container .pub-fold > summary.pub-category,
+  .post-container .pub-fold > summary.pub-category::after,
+  .post-container .pub-category .tier-shine::before { transition: none; animation: none !important; }
+}
+.post-container .pub-fold-body { padding: 0 24px; margin: 0 -24px; }
+.post-container .pub-fold > summary.pub-category small {
+  color: #6e6e73; font-size: 13px; font-weight: 500; line-height: 1.2;
+}
 .post-container h3.pub-category small {
   color: #6e6e73;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.post-container .pub-note + .pub-fold > summary.pub-category { margin-top: 18px; }
+.post-container .pub-fold.is-open > summary.pub-category:not(:hover) .fold-hint { display: none; }
+/* shine: idle only on unopened folds; on hover every label shines */
+.post-container h3.pub-category .tier-shine::before { animation: none; }
+.post-container h3.pub-category:hover .tier-shine::before { animation: tier-shine 1.4s ease-in-out 0s infinite; }
+/* ---- recommendation tiers: diamond > platinum > gold (only the shine and sparkles change; pill stays blue) ---- */
+.pub-category.tier-diamond {
+  --shine: rgba(255, 255, 255, 0.98);
+  --shine-period: 5s;
+}
+.pub-category.tier-platinum {
+  --shine: rgba(255, 255, 255, 0.95);
+  --shine-period: 6.5s;
+}
+.pub-category.tier-gold {
+  --shine: rgba(255, 244, 200, 0.95);
+  --shine-period: 8s;
+}
+.post-container .pub-category .tier-gem { font-size: 0.9em; margin-right: -2px; filter: saturate(1.1); }
+
+/* ---- hover skins (open or closed): the tier's prism flows left->right, same direction/period/colors as the idle shine ---- */
+.post-container .pub-fold > summary.pub-category[class*="tier-"]:hover {
+  border: 1.5px solid transparent;
+  background-image: var(--skin), var(--skin-border);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 100%, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-position: 0% 50%, 0 0;
+  color: var(--skin-text);
+  box-shadow: 0 0 0 3px var(--skin-ring), 0 10px 26px var(--skin-glow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: prism-flow var(--shine-period, 6s) linear infinite;
+}
+.post-container .pub-fold > summary.pub-category[class*="tier-"]:hover small { color: inherit; opacity: 0.7; }
+.post-container .pub-fold > summary.pub-category[class*="tier-"]:hover .fold-hint { color: inherit; border-left-color: currentColor; }
+.post-container .pub-fold > summary.pub-category[class*="tier-"]:hover::after { border-color: currentColor; }
+@keyframes prism-flow { from { background-position: 0% 50%, 0 0; } to { background-position: -200% 50%, 0 0; } }
+.pub-category.tier-diamond {
+  --skin: linear-gradient(90deg, #dff6ff 0%, #efe4ff 17%, #ffe1f0 33%, #fff4d1 50%, #dcfbe6 67%, #d9ecff 83%, #dff6ff 100%);
+  --skin-border: conic-gradient(from 210deg, #7dd3fc, #a78bfa, #f472b6, #fcd34d, #6ee7b7, #60a5fa, #7dd3fc);
+  --skin-text: #3a2d9c; --skin-ring: rgba(196, 181, 253, 0.28); --skin-glow: rgba(129, 140, 248, 0.35);
+}
+.pub-category.tier-platinum {
+  --skin: linear-gradient(90deg, #e8fffb 0%, #c5f4ea 25%, #f4fffd 50%, #aeeedf 75%, #e8fffb 100%);
+  --skin-border: conic-gradient(from 210deg, #2dd4bf, #e2e8f0, #5eead4, #94a3b8, #14b8a6, #2dd4bf);
+  --skin-text: #0f5f58; --skin-ring: rgba(94, 234, 212, 0.25); --skin-glow: rgba(20, 184, 166, 0.28);
+}
+.pub-category.tier-gold {
+  --skin: linear-gradient(90deg, #fffdf6 0%, #fbe7b0 25%, #fffaf0 50%, #f6d27a 75%, #fffdf6 100%);
+  --skin-border: conic-gradient(from 210deg, #f5c542, #fffbe8, #d4a017, #fff3c4, #b8860b, #f5c542);
+  --skin-text: #7a4e00; --skin-ring: rgba(253, 224, 71, 0.25); --skin-glow: rgba(217, 160, 30, 0.3);
+}
+/* idle shine = a band of the same prism */
+.post-container .pub-category.tier-diamond .tier-shine::before {
+  background: linear-gradient(90deg, transparent 0%, #bae6fd 18%, #ddd6fe 34%, #fbcfe8 50%, #fde68a 66%, #bbf7d0 82%, transparent 100%);
+}
+.post-container .pub-category.tier-platinum .tier-shine::before {
+  background: linear-gradient(90deg, transparent 0%, #99f6e4 25%, #f0fdfa 50%, #5eead4 75%, transparent 100%);
+}
+.post-container .pub-category.tier-gold .tier-shine::before {
+  background: linear-gradient(90deg, transparent 0%, #fde68a 25%, #fffbeb 50%, #f6d27a 75%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover { animation: none; }
 }
 </style>
 
@@ -467,8 +630,9 @@ Harbin, Heilongjiang, P. R. China
 ## Selected Publications
 <p class="pub-note">Full list on <a href="https://scholar.google.com/citations?user=BfZECLsAAAAJ" target="_blank">Google Scholar</a>.</p>
 
-### Visual Autoregression <small>(2025 – present)</small>
-{: .pub-category}
+<details class="pub-fold is-open" open>
+<summary class="pub-category tier-diamond">Visual Autoregression <small>(2025 – present)</small><span class="fold-hint" data-show="Show 3 papers" data-hide="Hide"></span></summary>
+<div class="pub-fold-body">
   <div class="paper-card gold-card">
     <div class="card-content">
     <h4>Nothing but Pixels for Image Generation</h4>
@@ -500,9 +664,12 @@ Harbin, Heilongjiang, P. R. China
     <div class="venue">Will be released soon!</div>
     </div>
   </div>
+</div>
+</details>
 
-### GenAI Detection <small>(2026)</small>
-{: .pub-category}
+<details class="pub-fold is-open" open>
+<summary class="pub-category tier-platinum">GenAI Detection <small>(2026)</small><span class="fold-hint" data-show="Show 1 paper" data-hide="Hide"></span></summary>
+<div class="pub-fold-body">
   <div class="paper-card">
     <div class="card-content">
     <h4>Pixel Echo: Multiscale Phase Decomposition of Generator Fingerprints</h4>
@@ -510,9 +677,12 @@ Harbin, Heilongjiang, P. R. China
     <div class="venue">Will be released soon!</div>
     </div>
   </div>
+</div>
+</details>
 
-### Image Editing <small>(2024)</small>
-{: .pub-category}
+<details class="pub-fold is-open" open>
+<summary class="pub-category tier-gold">Image Editing <small>(2024)</small><span class="fold-hint" data-show="Show 1 paper" data-hide="Hide"></span></summary>
+<div class="pub-fold-body">
 <div class="paper-card gold-card">
   <div class="card-content">
     <h4><a href="https://fastdrag-site.github.io/">FastDrag: Manipulate Anything in One Step</a></h4>
@@ -525,9 +695,13 @@ Harbin, Heilongjiang, P. R. China
     </div>
   </div>
 </div>
+</div>
+</details>
 
-### Object Detection <small>(2020 – 2023)</small>
-{: .pub-category}
+<details class="pub-fold">
+<summary class="pub-category tier-gold">Object Detection <small>(2020 – 2023)</small><span class="fold-hint" data-show="Show 3 papers" data-hide="Hide"></span></summary>
+
+<div class="pub-fold-body">
 <div class="paper-card gold-card">
   <div class="card-content ">
     <h4><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Deng_Harmonious_Teacher_for_Cross-Domain_Object_Detection_CVPR_2023_paper.html">Harmonious Teacher for Cross-domain Object Detection</a></h4>
@@ -566,6 +740,141 @@ Harbin, Heilongjiang, P. R. China
     </div>
   </div>
 </div>
+</div>
+</details>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DEFAULT = ['#0071e3', '#4aa3ff', '#f5b301', '#ffd54a', '#bf5af2'];
+  var TIERS = {
+    'tier-diamond':  { colors: ['#ffffff', '#a5f3fc', '#93c5fd', '#c4b5fd', '#fbcfe8', '#fde68a'], idle: 700, gem: '' },
+    'tier-platinum': { colors: ['#3fd0c9', '#7ff0e4', '#1fa59a', '#b8fff4', '#e6fffb'], idle: 1000, gem: '' },  /* LoL-style platinum: teal/jade */
+    'tier-gold':     { colors: ['#f5b301', '#ffd54a', '#ff9f0a', '#ffe9a8', '#fffbe8'], idle: 1300, gem: '' }
+  };
+  function tierOf(el) { for (var k in TIERS) if (el.classList.contains(k)) return TIERS[k]; return null; }
+
+  /* sparkles: every .pub-category label; colors from data-sparks="#hex,#hex,..." */
+  function sparkler(el) {
+    var tier = tierOf(el);
+    var colors = (el.getAttribute('data-sparks') || '').split(',').map(function (c) { return c.trim(); }).filter(Boolean);
+    if (!colors.length) colors = tier ? tier.colors : DEFAULT;
+    if (!el.querySelector('.tier-shine')) {  /* idle shine only on unopened folds (CSS); every label shines on hover */
+      var sh = document.createElement('span'); sh.className = 'tier-shine'; sh.setAttribute('aria-hidden', 'true');
+      el.insertBefore(sh, el.firstChild);
+    }
+    function spark(x, y, dx, dy, size, dur, linger) {
+      var sp = document.createElement('span');
+      sp.className = 'fold-spark';
+      sp.textContent = Math.random() < 0.7 ? '✦' : '✧';
+      sp.style.left = x + 'px'; sp.style.top = y + 'px';
+      sp.style.fontSize = size + 'px';
+      sp.style.color = colors[Math.floor(Math.random() * colors.length)];
+      if (sp.style.color === 'rgb(255, 255, 255)') sp.style.textShadow = '0 0 6px rgba(120,160,255,.9), 0 0 2px rgba(120,160,255,.9)';
+      el.appendChild(sp);
+      var rot = (Math.random() * 2 - 1) * 180;
+      function at(f, sc, op, off) {
+        return { transform: 'translate(calc(-50% + ' + dx * f + 'px), calc(-50% + ' + dy * f + 'px)) scale(' + sc + ') rotate(' + rot * f + 'deg)', opacity: op, offset: off };
+      }
+      var frames = linger
+        /* twinkle: pop in, hold and shimmer, then fade slowly */
+        ? [at(0, 0, 0, 0), at(0.15, 1.1, 1, 0.14), at(0.35, 0.82, 0.75, 0.38), at(0.55, 1.05, 1, 0.6), at(0.75, 0.85, 0.8, 0.8), at(1, 0, 0, 1)]
+        : [at(0, 0, 0, 0), at(0.6, 1.15, 1, 0.3), at(0.85, 0.9, 0.9, 0.65), at(1, 0, 0, 1)];
+      sp.animate(frames, { duration: dur, easing: 'ease-in-out' }).onfinish = function () { sp.remove(); };
+    }
+    function twinkle(n) {
+      var w = el.offsetWidth, h = el.offsetHeight;
+      for (var i = 0; i < (n || 3); i++) {
+        var edge = Math.random();
+        var x = edge < 0.5 ? Math.random() * w : (Math.random() < 0.5 ? -4 : w + 4);
+        var y = edge < 0.5 ? (Math.random() < 0.5 ? -4 : h + 4) : Math.random() * h;
+        spark(x, y, (Math.random() * 2 - 1) * 8, -4 - Math.random() * 8, 9 + Math.random() * 7, 1800 + Math.random() * 700, true);
+      }
+    }
+    function burst(x, y) {
+      for (var i = 0; i < 14; i++) {
+        var ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4, dist = 28 + Math.random() * 30;
+        spark(x, y, Math.cos(ang) * dist, Math.sin(ang) * dist, 8 + Math.random() * 8, 1100 + Math.random() * 400);
+      }
+    }
+    var foldEl = el.closest('.pub-fold');
+    function isOpen() { return !!(foldEl && foldEl.classList.contains('is-open')); }
+    el._twinkle = function (n) { if (!reduce && el.animate) twinkle(n); };
+    if (reduce || !el.animate) return;
+    var tw = null;
+    var hoverEvery = tier ? Math.round(tier.idle * 0.7) : 420;  /* hover: ~30% faster than idle */
+    el.addEventListener('mouseenter', function () { clearInterval(tw); twinkle(2); tw = setInterval(function () { twinkle(Math.random() < 0.6 ? 1 : 2); }, hoverEvery); });
+    el.addEventListener('mouseleave', function () { clearInterval(tw); tw = null; });
+    el.addEventListener('click', function (e) {
+      var r = el.getBoundingClientRect();
+      burst(e.clientX ? e.clientX - r.left : r.width / 2, e.clientY ? e.clientY - r.top : r.height / 2);
+    });
+    if (tier && 'IntersectionObserver' in window) {
+      var visible = false, idle = null;
+      function idleTick() {
+        if (!visible || el.matches(':hover') || isOpen()) return;
+        twinkle(Math.random() < 0.6 ? 1 : 2);
+      }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          visible = en.isIntersecting;
+          if (visible && !idle) idle = setInterval(idleTick, tier.idle + Math.random() * 150);
+          if (!visible && idle) { clearInterval(idle); idle = null; }
+        });
+      }, { threshold: 0.6 }).observe(el);
+    }
+  }
+  document.querySelectorAll('.post-container .pub-category').forEach(sparkler);
+
+  /* animated fold */
+  document.querySelectorAll('.pub-fold').forEach(function (d) {
+    var s = d.querySelector('summary'), body = d.querySelector('.pub-fold-body'), anim = null;
+    if (!s || !body || !body.animate) return;
+    function done() { body.style.overflow = ''; anim = null; }
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (reduce) { d.open = !d.open; d.classList.toggle('is-open', d.open); return; }
+      var from = d.open ? body.offsetHeight : 0;
+      if (anim) { from = body.getBoundingClientRect().height; anim.cancel(); }
+      body.style.overflow = 'hidden';
+      if (!d.classList.contains('is-open')) {
+        d.classList.add('is-open'); d.open = true;
+        var h = body.scrollHeight;
+        anim = body.animate([{ height: from + 'px', opacity: 0.3 }, { height: h + 'px', opacity: 1 }],
+                            { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        body.querySelectorAll('.paper-card').forEach(function (c, i) {
+          c.animate([{ opacity: 0, transform: 'translateY(28px) scale(.92)' },
+                     { opacity: 1, transform: 'none' }],
+                    { duration: 620, delay: 80 + i * 120, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
+        });
+        var opening = anim;
+        anim.onfinish = done;
+        setTimeout(function () { if (anim === opening) done(); }, 650);
+      } else {
+        d.classList.remove('is-open');
+        anim = body.animate([{ height: (from || body.offsetHeight) + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+                            { duration: 360, easing: 'cubic-bezier(.4,0,.2,1)' });
+        var closing = anim;
+        function finishClose() { if (anim !== closing) return; closing.cancel(); d.open = false; done(); }
+        anim.onfinish = finishClose;
+        setTimeout(finishClose, 450);  /* fallback if animations are throttled (background tab) */
+      }
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var pulsed = false;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting && !pulsed) {
+            pulsed = true; io.disconnect();
+            setTimeout(function () { if (!d.classList.contains('is-open')) s.classList.add('fold-pulse'); }, 400);
+            s.addEventListener('animationend', function (ev) { if (ev.animationName === 'fold-pulse') s.classList.remove('fold-pulse'); });
+          }
+        });
+      }, { threshold: 0.6 });
+      io.observe(s);
+    }
+  });
+})();
+</script>
 
 ## Grants & Funding
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
