@@ -338,33 +338,18 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
 
 ---
 ## Research Interests:
-- Computer Vision
-  - Object Detection
-- Signal/Audio/Speech/Music Processing
-- Multimodal
-- Generative Model
-  - Diffusion
-  - Autoregressive Model
+- Generative Models
+  - Pixel-space Generation
+  - Visual Autoregressive Models
+  - Diffusion Models
+- World Models
+- Unified Multimodal Models
 
 ---
 ## 📰 News
 
 <div class="timeline">
   <!-- 2026 -->
-  <div class="timeline-item normal">
-    <div class="timeline-date">Jun. 2026</div>
-    <div class="timeline-content">
-      Our work <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xie_SynCLIP_Synonym-Coherent_Language-Image_Pretraining_for_Robust_Open-Vocabulary_Dense_Perception_CVPR_2026_paper.html" target="_blank"><b>SynCLIP</b></a> is published at <b>CVPR 2026</b>. Congratulations to <b>Mingjie</b> and <b>Guangjun</b>!
-    </div>
-  </div>
-
-  <div class="timeline-item normal">
-    <div class="timeline-date">Jun. 2026</div>
-    <div class="timeline-content">
-      Our work on <a href="https://ieeexplore.ieee.org/abstract/document/11558459/" target="_blank"><b>frequency-phase aware Mamba fusion</b></a> is published in <b>IEEE TGRS</b>. Congratulations to <b>Xinyue</b> and <b>Hongning</b>!
-    </div>
-  </div>
-
   <div class="timeline-item gold">
     <div class="timeline-date">May 2026</div>
     <div class="timeline-content">
@@ -375,13 +360,7 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
   <div class="timeline-item normal">
     <div class="timeline-date">Jan. 2026</div>
     <div class="timeline-content">
-      Two papers are accepted by <b>ICLR</b>. Congratulations to <b>Rui</b>!
-    </div>
-  </div> 
-  <div class="timeline-item normal">
-    <div class="timeline-date">Jan. 2026</div>
-    <div class="timeline-content">
-      A paper is accepted by <b>ICASSP</b>. Congratulations to <b>Congyi</b>!
+      My first-author paper <b>SoftCFG</b> is accepted at <b>ICLR 2026</b>.
     </div>
   </div> 
 
@@ -398,21 +377,7 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
     </div>
   </div>
 
-  <div class="timeline-item normal">
-    <div class="timeline-date">Jun. 2025</div>
-    <div class="timeline-content">
-      A paper is accepted by <b>NeurIPS</b>. Congratulations to <b>Tan</b>!
-    </div>
-  </div>
-
-  <div class="timeline-item ">
-    <div class="timeline-date">Jun. 2025</div>
-    <div class="timeline-content">
-      Two papers are accepted by <b>ICCV</b>. Congratulations to <b>Tan</b> and <b>Congyi</b>!
-    </div>
-  </div>
-
-  <div class="timeline-item gold" >
+  <div class="timeline-item gold">
     <div class="timeline-date">Jun. 2025</div>
     <div class="timeline-content">
       I accept the PhD offer at <b>KU Leuven</b>, supported by the 
@@ -421,63 +386,8 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
   </div>
 
 <div class="timeline-item">
-  <div class="timeline-date">Dec. 2024</div>
-  <div class="timeline-content">I am looking for a PhD position.</div>
-</div>
-
-<div class="timeline-item gold">
-  <div class="timeline-date">Dec. 2024</div>
-  <div class="timeline-content">
-    I cannot join CVSSP since the Academic Technology Approval Scheme (ATAS) rejection.  
-    ATAS reviews are <b>unfair and discriminatory</b>, targeting Chinese students.
-  </div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Oct. 2024</div>
-  <div class="timeline-content">
-    One paper is accepted by <b>NeurIPS’25</b>. Congratulations to <b>Xuanjia</b>!
-  </div>
-</div>
-
-<div class="timeline-item gold">
-  <div class="timeline-date">Aug. 2024</div>
-  <div class="timeline-content">
-    I will be joining <b>CVSSP</b> as a Ph.D. student under  
-    <a href="https://personalpages.surrey.ac.uk/w.wang/" target="_blank">Prof. Wenwu Wang</a>  
-    and co-supervised by  
-    <a href="https://www.surrey.ac.uk/people/philip-jackson" target="_blank">Prof. Philip J.B. Jackson</a>.
-  </div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Dec. 2023</div>
-  <div class="timeline-content">One paper is accepted by <b>ICASSP’24</b>.</div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Nov. 2023</div>
-  <div class="timeline-content">One paper is <b>submitted to CVPR’24</b>. Good luck!</div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Feb. 2023</div>
-  <div class="timeline-content">One paper is accepted by <b>CVPR’23</b>! Congratulations to <b>Jinhong</b>!</div>
-</div>
-
-<div class="timeline-item">
   <div class="timeline-date">Jan. 2023</div>
   <div class="timeline-content">Graduated from the <b>University of Sydney</b>!</div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Nov. 2022</div>
-  <div class="timeline-content">I will graduate this semester!</div>
-</div>
-
-<div class="timeline-item">
-  <div class="timeline-date">Nov. 2022</div>
-  <div class="timeline-content">Two papers are submitted to <b>CVPR’23</b>.</div>
 </div>
 
 <div class="timeline-item gold">
@@ -530,7 +440,7 @@ Harbin, Heilongjiang, P. R. China
 ---
 ## Preprints
 
-  <div class="paper-card">
+  <div class="paper-card gold-card">
     <div class="card-content">
     <h4>Nothing but Pixels for Image Generation</h4>
     <div class="authors"> <strong>Dongli Xu</strong>, Matthew B. Blaschko</div>
@@ -546,65 +456,10 @@ Harbin, Heilongjiang, P. R. China
     <div class="venue">Will be released soon!</div>
     </div>
   </div>
-  
-  <div class="paper-card">
-    <div class="card-content">
-    <h4>Exploring the Balance Between Quality and Quantity of Object Queries for Detection Transformer</h4>
-    <div class="authors"> <strong>Dongli XU</strong>, Jinhong Deng, Tao Huang, Xiu Su, Shan You, Chang Xu, Wen Li</div>
-    <div class="venue">arXiv preprint</div>
-    <div class="links">
-      <a href="#">PDF</a>
-      <a href="{{ site.url }}/papers/balance_queries.bib">BibTeX</a>
-      <a href="#">Repo</a>
-    </div>
-    </div>
-  </div>
-  
-  <div class="paper-card">
-    <div class="card-content">
-      <h4>Learning to Shift Duplication for NMS-Free One-Stage Object Detection</h4>
-      <div class="authors"><strong>Dongli Xu</strong>, Jinhong Deng, Tao Huang, Xiu Su, Shan You, Wen Li, Chang Xu</div>
-      <div class="venue">arXiv preprint</div>
-      <div class="links">
-        <a href="#">PDF</a>
-        <a href="{{ site.url }}/papers/shift_duplication.bib">BibTeX</a>
-        <a href="#">Repo</a>
-      </div>
-    </div>
-  </div>
-
 
 
 ---
-## Publications
-### 2026
-<div class="publications-grid">
-  <div class="paper-card">
-    <div class="card-content">
-      <h4><a href="https://ieeexplore.ieee.org/abstract/document/11558459/">Frequency-Phase Aware Mamba Fusion for Multi-scale Spatial Representation in Remote Sensing Image Interpretation</a></h4>
-      <div class="authors">Xinyue Liu, Hongning Liu, Mingjie Xie, <strong>Dongli Xu</strong>, Xianchao Zhang, Pengming Feng, Jian Guan</div>
-      <div class="venue">IEEE Transactions on Geoscience and Remote Sensing (TGRS), 2026</div>
-      <div class="links">
-        <a href="https://ieeexplore.ieee.org/abstract/document/11558459/">Paper</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="publications-grid">
-  <div class="paper-card">
-    <div class="card-content">
-      <h4><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xie_SynCLIP_Synonym-Coherent_Language-Image_Pretraining_for_Robust_Open-Vocabulary_Dense_Perception_CVPR_2026_paper.html">SynCLIP: Synonym-Coherent Language-Image Pretraining for Robust Open-Vocabulary Dense Perception</a></h4>
-      <div class="authors">Mingjie Xie, Guangjun He, <strong>Dongli Xu</strong>, Youtian Lin, Hongjue Li, Pengming Feng, Jian Guan, Yue Deng</div>
-      <div class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</div>
-      <div class="links">
-        <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Xie_SynCLIP_Synonym-Coherent_Language-Image_Pretraining_for_Robust_Open-Vocabulary_Dense_Perception_CVPR_2026_paper.pdf">PDF</a>
-        <a href="https://github.com/Justlovesmile/SynCLIP">Repo</a>
-      </div>
-    </div>
-  </div>
-</div>
-
+## Selected Publications
 <div class="publications-grid">
   <div class="paper-card gold-card">
   <img src="/img/papers/2025-10-2-SoftCFG.png" alt="Paper Image" class="card-image">
@@ -620,72 +475,6 @@ Harbin, Heilongjiang, P. R. China
 </div>
 </div>
 
-<div class="publications-grid">
-  <div class="paper-card">
-  <div class="card-content">
-    <h4>Disco: Densely-overlapping Cell Instance Segmentation via Adjacency-aware Collaborative Coloring</h4>
-    <div class="authors">Rui Sun, Yiwen Yang, Kaiyu Guo, Chen Jiang, <strong>Dongli Xu</strong>, Zhaonan Liu, Tan Pan, Limei HAN, Xue Jiang, Wu Wei, Yuan Cheng</div>
-    <div class="venue">International Conference on Learning Representations (ICLR), 2026</div>
-  </div>
-</div>
-</div>
-
-<div class="publications-grid">
-  <div class="paper-card">
-  <div class="card-content">
-    <h4>Physics-aware Novel-view Acoustic Synthesis with Vision-language Priors and 3D Acoustic Environment Modeling</h4>
-    <div class="authors">Congyi Fan, Jian Guan, Youtian Lin, <strong>Dongli Xu</strong>,, Tong Ye, Qiaoxi Zhu, Pengming Feng, Wenwu Wang</div>
-    <div class="venue">IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2026</div>
-  </div>
-</div>
-</div>
-
-### 2025
-<div class="paper-card">
-  <div class="card-content">
-    <h4><a href="https://arxiv.org/abs/2509.15791">Minimal Semantic Sufficiency Meets Unsupervised Domain Generalization</a></h4>
-    <div class="authors">Tan Pan, Kaiyu Guo, <strong>Dongli Xu</strong>, Zhaorui Tan, Chen Jiang, Deshu Chen, Xin Guo, Brian C. Lovell, Limei Han, Yuan Cheng, Mahsa Baktashmotlagh</div>
-    <div class="venue">Annual Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
-    <div class="links">
-      <a href="https://arxiv.org/pdf/2509.15791">PDF</a>
-    </div>
-  </div>
-</div>
-
-<div class="paper-card">
-  <div class="card-content">
-    <h4><a href="https://arxiv.org/abs/2507.02581">Structure-aware Semantic Discrepancy and Consistency for 3D Medical Image Self-supervised Learning</a></h4>
-    <div class="authors">Tan Pan, Zhaorui Tan, Kaiyu Guo, <strong>Dongli Xu</strong>, Weidi Xu, Chen Jiang, Xin Guo, Yuan Qi, Yuan Cheng</div>
-    <div class="venue">IEEE/CVF International Conference on Computer Vision (ICCV), 2025</div>
-    <div class="links">
-      <a href="https://arxiv.org/pdf/2507.02581">PDF</a>
-    </div>
-  </div>
-</div>
-
-<div class="paper-card">
-  <div class="card-content">
-    <h4><a href="https://arxiv.org/abs/2503.17340">Align Your Rhythm: Generating Highly Aligned Dance Poses with Gating-Enhanced Rhythm-Aware Feature Representation</a></h4>
-    <div class="authors">Congyi Fan, Jian Guan, Xuanjia Zhao, <strong>Dongli Xu</strong>, Youtian Lin, Tong Ye, Pengming Feng, Haiwei Pan</div>
-    <div class="venue">IEEE/CVF International Conference on Computer Vision (ICCV), 2025</div>
-    <div class="links">
-      <a href="https://arxiv.org/abs/2503.17340">PDF</a>
-    </div>
-  </div>
-</div>
-
-<div class="paper-card">
-  <div class="card-content">
-    <h4><a href="https://arxiv.org/pdf/2412.18235">Band Prompting Aided SAR and Multi-Spectral Data Fusion Framework for Local Climate Zone Classification</a></h4>
-    <div class="authors">Haiyan Lan, Shujun Li, Mingjie Xie, Xuanjia Zhao, Hongning Liu, Pengming Feng, <strong>Dongli Xu</strong>, Guangjun He, Jian Guan</div>
-    <div class="venue">IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2025</div>
-    <div class="links">
-      <a href="https://arxiv.org/pdf/2412.18235">PDF</a>
-    </div>
-  </div>
-</div>
-
-### 2024
 <div class="paper-card gold-card">
   <div class="card-content">
     <h4><a href="https://fastdrag-site.github.io/">FastDrag: Manipulate Anything in One Step</a></h4>
@@ -699,19 +488,6 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
-<div class="paper-card">
-  <div class="card-content">
-    <h4><a href="https://ieeexplore.ieee.org/document/10448501">FPN with GMM Based Feature Enhancement Strategy for Object Detection in Remote Sensing Images</a></h4>
-    <div class="authors">Hongning Liu, Pengming Feng, Mingjie Xie, <strong>Dongli Xu</strong>, Jian Guan, Guangjun He, Rubo Zhang</div>
-    <div class="venue">IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2024</div>
-    <div class="links">
-      <a href="https://ieeexplore.ieee.org/document/10448501">PDF</a>
-      <a href="{{page.homepage.url}}/paper/">BibTeX</a>
-    </div>
-  </div>
-</div>
-
-### 2023
 <div class="paper-card gold-card">
   <div class="card-content ">
     <h4><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Deng_Harmonious_Teacher_for_Cross-Domain_Object_Detection_CVPR_2023_paper.html">Harmonious Teacher for Cross-domain Object Detection</a></h4>
@@ -725,7 +501,6 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
-### 2022
 <div class="paper-card">
   <div class="card-content">
     <h4><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Xu_Revisiting_AP_Loss_for_Dense_Object_Detection_Adaptive_Ranking_Pair_CVPR_2022_paper.html">Revisiting AP Loss for Dense Object Detection: Adaptive Ranking Pair Selection</a></h4>
@@ -739,7 +514,6 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
-### 2020
 <div class="paper-card">
   <div class="card-content">
     <h4><a href="https://ieeexplore.ieee.org/document/9153932">Association Loss for Visual Object Detection</a></h4>
@@ -791,4 +565,4 @@ Journal Reviewer: `ACM Computing Surveys, 2023`
 
 ---
 ### Footer
-Last updated: Jul. 2026
+Last updated: Dec. 2026
