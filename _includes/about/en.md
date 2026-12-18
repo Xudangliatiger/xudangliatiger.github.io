@@ -464,8 +464,11 @@ Harbin, Heilongjiang, P. R. China
 - Co-advised by [Prof. Jian Guan](http://homepage.hrbeu.edu.cn/web/guanjian1), [Dr. Pengming Feng](http://) and [Prof. Wenwu Wang](http://personal.ee.surrey.ac.uk/Personal/W.Wang/) -->
 
 ---
-## Preprints
+## Selected Publications
+<p class="pub-note">Full list on <a href="https://scholar.google.com/citations?user=BfZECLsAAAAJ" target="_blank">Google Scholar</a>.</p>
 
+### Visual Autoregression <small>(2025 – present)</small>
+{: .pub-category}
   <div class="paper-card gold-card">
     <div class="card-content">
     <h4>Nothing but Pixels for Image Generation</h4>
@@ -474,22 +477,6 @@ Harbin, Heilongjiang, P. R. China
     </div>
   </div>
 
-  <div class="paper-card">
-    <img src="{{page.homepage.url}}/img/papers/2025-10-2-ORT.png" alt="Paper Image" class="card-image">
-    <div class="card-content">
-    <h4>Revisiting Random Generation Order: Ordinal-biased Random Training for Efficient Visual Autoregressive Models</h4>
-    <div class="authors"> <strong>Dongli Xu</strong>*, Xuanming Cui*, Tan Pan, Chen Jiang, Yuan Cheng, Harry Yang, Ser-Nam Lim</div>
-    <div class="venue">Will be released soon!</div>
-    </div>
-  </div>
-
-
----
-## Selected Publications
-<p class="pub-note">Full list on <a href="https://scholar.google.com/citations?user=BfZECLsAAAAJ" target="_blank">Google Scholar</a>.</p>
-
-### Visual Autoregression <small>(2025 – present)</small>
-{: .pub-category}
 <div class="publications-grid">
   <div class="paper-card gold-card">
   <img src="/img/papers/2025-10-2-SoftCFG.png" alt="Paper Image" class="card-image">
@@ -504,6 +491,25 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 </div>
+
+  <div class="paper-card">
+    <img src="{{page.homepage.url}}/img/papers/2025-10-2-ORT.png" alt="Paper Image" class="card-image">
+    <div class="card-content">
+    <h4>Revisiting Random Generation Order: Ordinal-biased Random Training for Efficient Visual Autoregressive Models</h4>
+    <div class="authors"> <strong>Dongli Xu</strong>*, Xuanming Cui*, Tan Pan, Chen Jiang, Yuan Cheng, Harry Yang, Ser-Nam Lim</div>
+    <div class="venue">Will be released soon!</div>
+    </div>
+  </div>
+
+### GenAI Detection <small>(2026)</small>
+{: .pub-category}
+  <div class="paper-card">
+    <div class="card-content">
+    <h4>Pixel Echo: Multiscale Phase Decomposition of Generator Fingerprints</h4>
+    <div class="authors"> <strong>Dongli Xu</strong>, Matthew B. Blaschko</div>
+    <div class="venue">Will be released soon!</div>
+    </div>
+  </div>
 
 ### Image Editing <small>(2024)</small>
 {: .pub-category}
@@ -561,7 +567,7 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
-## Grants
+## Grants & Funding
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [Next-generation Autoregressive Visual Generative Model](https://www.eurohpc-ju.europa.eu/next-generation-autoregressive-visual-generative-model_en), 80,000 H100 GPU hours on MareNostrum 5 `2025 – 2026`
 - **Flanders AI Research Program** — PhD research at KU Leuven `2025 – present`
