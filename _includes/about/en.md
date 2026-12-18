@@ -403,18 +403,6 @@
 .post-container .pub-fold:not(.is-open) > summary.pub-category:hover::after { animation: fold-nudge 0.8s cubic-bezier(.34, 1.56, .64, 1) infinite; }
 @keyframes fold-nudge { 0%,100% { transform: translateY(-2px) rotate(45deg); } 50% { transform: translateY(2px) rotate(45deg); } }
 .post-container .pub-category { isolation: isolate; }
-.post-container .pub-category .tier-shine {
-  position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: -1;
-}
-.post-container .pub-category .tier-shine::before {
-  content: ""; position: absolute; top: -20%; left: -60%; width: 45%; height: 140%;
-  background: linear-gradient(100deg, transparent 0%, var(--shine, rgba(255,255,255,0.95)) 50%, transparent 100%);
-  transform: skewX(-20deg);
-  animation: tier-shine var(--shine-period, 5s) ease-in-out 1s infinite;
-}
-.post-container .pub-fold.is-open .tier-shine::before { animation-play-state: paused; opacity: 0; }
-.post-container .pub-category:hover .tier-shine::before { animation: none; opacity: 0; }  /* hover: shine hands over to stars + tier skin */
-@keyframes tier-shine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
 .fold-spark {
   position: absolute; pointer-events: none; z-index: 5; line-height: 1; font-weight: 400;
   text-shadow: 0 0 6px currentColor; will-change: transform, opacity;
@@ -425,15 +413,9 @@
 }
 .post-container .pub-fold .fold-hint::before { content: attr(data-show); }
 .post-container .pub-fold.is-open .fold-hint::before { content: attr(data-hide); }
-.post-container .pub-fold > summary.pub-category.fold-pulse { animation: fold-pulse 1.4s ease-out 2; }
-@keyframes fold-pulse {
-  0% { box-shadow: 0 0 0 0 var(--pill-glow, rgba(0, 113, 227, 0.35)); }
-  100% { box-shadow: 0 0 0 12px rgba(0, 113, 227, 0); }
-}
 @media (prefers-reduced-motion: reduce) {
   .post-container .pub-fold > summary.pub-category,
-  .post-container .pub-fold > summary.pub-category::after,
-  .post-container .pub-category .tier-shine::before { transition: none; animation: none !important; }
+  .post-container .pub-fold > summary.pub-category::after { transition: none; animation: none !important; }
 }
 .post-container .pub-fold-body { padding: 0 24px; margin: 0 -24px; }
 .post-container .pub-fold > summary.pub-category small {
@@ -448,10 +430,7 @@
 
 .post-container .pub-note + .pub-fold > summary.pub-category { margin-top: 18px; }
 .post-container .pub-fold.is-open > summary.pub-category:not(:hover) .fold-hint { display: none; }
-/* shine: idle only on unopened folds; on hover every label shines */
-.post-container h3.pub-category .tier-shine::before { animation: none; }
-.post-container h3.pub-category:hover .tier-shine::before { animation: tier-shine 1.4s ease-in-out 0s infinite; }
-/* ---- recommendation tiers: diamond > platinum > gold (only the shine and sparkles change; pill stays blue) ---- */
+/* ---- recommendation tiers: diamond > platinum > gold (star colors/frequency and hover skin; pill stays blue) ---- */
 .pub-category.tier-diamond {
   --shine: rgba(255, 255, 255, 0.98);
   --shine-period: 5s;
@@ -466,7 +445,7 @@
 }
 .post-container .pub-category .tier-gem { font-size: 0.9em; margin-right: -2px; filter: saturate(1.1); }
 
-/* ---- hover skins (open or closed): the tier's prism flows left->right, same direction/period/colors as the idle shine ---- */
+/* ---- hover skins (open or closed): tier prism background flowing left->right ---- */
 .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover {
   border: 1.5px solid transparent;
   background-image: var(--skin), var(--skin-border);
@@ -477,12 +456,12 @@
   background-position: 0% 50%, 0 0;
   color: var(--skin-text);
   box-shadow: 0 0 0 3px var(--skin-ring), 0 10px 26px var(--skin-glow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  animation: prism-flow var(--shine-period, 6s) linear infinite;
+  animation: prism-flow 6s linear infinite;
 }
+@keyframes prism-flow { from { background-position: 0% 50%, 0 0; } to { background-position: -200% 50%, 0 0; } }
 .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover small { color: inherit; opacity: 0.7; }
 .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover .fold-hint { color: inherit; border-left-color: currentColor; }
 .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover::after { border-color: currentColor; }
-@keyframes prism-flow { from { background-position: 0% 50%, 0 0; } to { background-position: -200% 50%, 0 0; } }
 .pub-category.tier-diamond {
   --skin: linear-gradient(90deg, #dff6ff 0%, #efe4ff 17%, #ffe1f0 33%, #fff4d1 50%, #dcfbe6 67%, #d9ecff 83%, #dff6ff 100%);
   --skin-border: conic-gradient(from 210deg, #7dd3fc, #a78bfa, #f472b6, #fcd34d, #6ee7b7, #60a5fa, #7dd3fc);
@@ -498,18 +477,21 @@
   --skin-border: conic-gradient(from 210deg, #f5c542, #fffbe8, #d4a017, #fff3c4, #b8860b, #f5c542);
   --skin-text: #7a4e00; --skin-ring: rgba(253, 224, 71, 0.25); --skin-glow: rgba(217, 160, 30, 0.3);
 }
-/* idle shine = a band of the same prism */
-.post-container .pub-category.tier-diamond .tier-shine::before {
-  background: linear-gradient(90deg, transparent 0%, #bae6fd 18%, #ddd6fe 34%, #fbcfe8 50%, #fde68a 66%, #bbf7d0 82%, transparent 100%);
-}
-.post-container .pub-category.tier-platinum .tier-shine::before {
-  background: linear-gradient(90deg, transparent 0%, #99f6e4 25%, #f0fdfa 50%, #5eead4 75%, transparent 100%);
-}
-.post-container .pub-category.tier-gold .tier-shine::before {
-  background: linear-gradient(90deg, transparent 0%, #fde68a 25%, #fffbeb 50%, #f6d27a 75%, transparent 100%);
-}
 @media (prefers-reduced-motion: reduce) {
   .post-container .pub-fold > summary.pub-category[class*="tier-"]:hover { animation: none; }
+}
+
+/* collapsed labels: the border ring pulses outward now and then to invite a click; all labels pulse together */
+.post-container .pub-fold:not(.is-open) > summary.pub-category[class*="tier-"]:not(:hover) {
+  animation: tier-ring 3s ease-out infinite;  /* same period for every label; JS aligns the phase */
+}
+@keyframes tier-ring {
+  0%   { box-shadow: 0 0 0 0 var(--pill-glow, rgba(0, 113, 227, 0.35)); }
+  55%  { box-shadow: 0 0 0 12px rgba(0, 113, 227, 0); }  /* one ring per cycle, evenly spaced */
+  55.01%, 100% { box-shadow: 0 0 0 0 rgba(0, 113, 227, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-container .pub-fold:not(.is-open) > summary.pub-category[class*="tier-"] { animation: none !important; }
 }
 </style>
 
@@ -681,7 +663,7 @@ Harbin, Heilongjiang, P. R. China
 </details>
 
 <details class="pub-fold is-open" open>
-<summary class="pub-category tier-gold">Image Editing <small>(2024)</small><span class="fold-hint" data-show="Show 1 paper" data-hide="Hide"></span></summary>
+<summary class="pub-category tier-platinum">Image Editing <small>(2024)</small><span class="fold-hint" data-show="Show 1 paper" data-hide="Hide"></span></summary>
 <div class="pub-fold-body">
 <div class="paper-card gold-card">
   <div class="card-content">
@@ -758,10 +740,6 @@ Harbin, Heilongjiang, P. R. China
     var tier = tierOf(el);
     var colors = (el.getAttribute('data-sparks') || '').split(',').map(function (c) { return c.trim(); }).filter(Boolean);
     if (!colors.length) colors = tier ? tier.colors : DEFAULT;
-    if (!el.querySelector('.tier-shine')) {  /* idle shine only on unopened folds (CSS); every label shines on hover */
-      var sh = document.createElement('span'); sh.className = 'tier-shine'; sh.setAttribute('aria-hidden', 'true');
-      el.insertBefore(sh, el.firstChild);
-    }
     function spark(x, y, dx, dy, size, dur, linger) {
       var sp = document.createElement('span');
       sp.className = 'fold-spark';
@@ -826,6 +804,7 @@ Harbin, Heilongjiang, P. R. China
   document.querySelectorAll('.post-container .pub-category').forEach(sparkler);
 
   /* animated fold */
+  var RING = 3000;  /* must match the tier-ring animation duration */
   document.querySelectorAll('.pub-fold').forEach(function (d) {
     var s = d.querySelector('summary'), body = d.querySelector('.pub-fold-body'), anim = null;
     if (!s || !body || !body.animate) return;
@@ -859,19 +838,11 @@ Harbin, Heilongjiang, P. R. China
         setTimeout(finishClose, 450);  /* fallback if animations are throttled (background tab) */
       }
     });
-    if (!reduce && 'IntersectionObserver' in window) {
-      var pulsed = false;
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) {
-          if (en.isIntersecting && !pulsed) {
-            pulsed = true; io.disconnect();
-            setTimeout(function () { if (!d.classList.contains('is-open')) s.classList.add('fold-pulse'); }, 400);
-            s.addEventListener('animationend', function (ev) { if (ev.animationName === 'fold-pulse') s.classList.remove('fold-pulse'); });
-          }
-        });
-      }, { threshold: 0.6 });
-      io.observe(s);
-    }
+    /* keep every label's ring pulse on one shared clock, so they pulse in step */
+    function syncRing() { s.style.animationDelay = -(performance.now() % RING) + 'ms'; }
+    syncRing();
+    s.addEventListener('mouseleave', syncRing);
+    s.addEventListener('click', syncRing);
   });
 })();
 </script>
