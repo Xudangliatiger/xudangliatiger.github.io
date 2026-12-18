@@ -505,6 +505,14 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;  /* keep rounded edges when a tag wraps to the next line */
 }
+
+/* homepage layout: wider page on large screens (Bootstrap 3 caps .container at 1170px) */
+@media (min-width: 1200px) {
+  body > .container, .intro-header > .container { width: auto; max-width: 1280px; padding-left: 32px; padding-right: 32px; }
+  body > .container > .row > .postlist-container { width: 73%; margin-left: 0; }
+  body > .container > .row > .sidebar-container { width: 24%; margin-left: 3%; }
+  body > .container > .row > .postlist-container .post-container { padding-right: 2%; }
+}
 </style>
 
 
@@ -678,6 +686,7 @@ Harbin, Heilongjiang, P. R. China
 <summary class="pub-category tier-platinum">Image Editing <small>(2024)</small><span class="fold-hint" data-show="Show 1 paper" data-hide="Hide"></span></summary>
 <div class="pub-fold-body">
 <div class="paper-card gold-card">
+  <img src="{{page.homepage.url}}/img/papers/2024-05-FastDrag.jpg" alt="FastDrag example: dragging an owl's beak" class="card-image">
   <div class="card-content">
     <h4><a href="https://fastdrag-site.github.io/">FastDrag: Manipulate Anything in One Step</a></h4>
     <div class="authors">Jiaxuan Zhao, Jian Guan, Congyi Fan, <strong>Dongli Xu</strong>, Youtian Lin, Haiwei Pan, Pengming Feng</div>
