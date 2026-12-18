@@ -42,6 +42,15 @@ exclude:
   - test_public_huatuo_v3_revised.csv
   - test_public_huatuo_v3_revised_plus_baseline.csv
   - test_public_v1_40000.csv
+  - blog
+  - en/blog
+  - research
+  - en/research
+  - assets/research
+  - assets/blog
+  - _posts/2026-1-18-Pixel-level-generation-1.markdown
+  - _posts/2026-1-19-PIxel-level-generation-2.markdown
+  - _posts/2026-1-19-PIxel-level-generation-3.markdown
 anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
 
 # Research publishing system
@@ -50,22 +59,22 @@ anchorjs: true                          # if you want to customize anchor. check
 # same project metadata and shared components.
 collections:
   research_projects:
-    output: true
+    output: false
     permalink: /research/:name/
   research_projects_en:
-    output: true
+    output: false
     permalink: /en/research/:name/
   research_notes_en:
-    output: true
+    output: false
     permalink: /en/research/notes/:name/
   research_experiments:
-    output: true
+    output: false
     permalink: /research/experiments/:name/
   research_experiments_en:
-    output: true
+    output: false
     permalink: /en/research/experiments/:name/
   research_blog_en:
-    output: true
+    output: false
     permalink: /en/blog/notes/:name/
 
 
