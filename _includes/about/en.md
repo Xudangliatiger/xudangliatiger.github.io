@@ -360,7 +360,7 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
   <div class="timeline-item normal">
     <div class="timeline-date">Jan. 2026</div>
     <div class="timeline-content">
-      My first-author paper <b>SoftCFG</b> is accepted at <b>ICLR 2026</b>.
+      <b>SoftCFG</b> is accepted at <b>ICLR 2026</b>.
     </div>
   </div> 
 
