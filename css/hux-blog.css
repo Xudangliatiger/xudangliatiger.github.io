@@ -1259,3 +1259,7 @@ img::-moz-selection {
 .page-fullscreen footer .copyright a:hover {
   color: #ddd;
 }
+
+/* SNS: inline X logo and Xiaohongshu text badge inside the fa-stack circles */
+.fa-stack .sns-svg { width: .95em; height: .95em; vertical-align: -.12em; display: inline-block; }
+.fa-stack .sns-xhs { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: -.5px; font-style: normal; }

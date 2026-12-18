@@ -108,10 +108,10 @@ layout: default
                             {% endif %}
                             {% if site.twitter_username %}
                             <li>
-                                <a href="https://twitter.com/{{ site.twitter_username }}">
+                                <a target="_blank" href="https://x.com/{{ site.twitter_username }}" title="X">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
-                                        <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
+                                        <i class="fa fa-stack-1x fa-inverse"><svg class="sns-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></i>
                                     </span>
                                 </a>
                             </li>
@@ -158,10 +158,20 @@ layout: default
                             {% endif %}
                             {% if site.linkedin_username %}
                             <li>
-                                <a target="_blank" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">
+                                <a target="_blank" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
                                         <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            {% endif %}
+                            {% if site.xiaohongshu_url %}
+                            <li>
+                                <a target="_blank" href="{{ site.xiaohongshu_url }}" title="小红书 RedNote">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-stack-1x fa-inverse sns-xhs">小红书</i>
                                     </span>
                                 </a>
                             </li>
