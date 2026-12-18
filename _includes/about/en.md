@@ -497,7 +497,7 @@
 
 
 
-Dongli Xu is a PhD student at KU Leuven, supervised by [Prof. Matthew B. Blaschko](https://homes.esat.kuleuven.be/~mblaschk/). His research focuses on generative models, particularly pixel-space generation, visual autoregressive and diffusion models, world models, and unified multimodal models.
+Dongli Xu is a PhD student at KU Leuven, supervised by [Prof. Matthew B. Blaschko](https://homes.esat.kuleuven.be/~mblaschk/). His long-term goal is a single large neural network with everything a mind needs to sense, think, predict, and act in the physical world. His current work trains a native LLM, with a single next-token prediction objective, to both sense and imagine the world.
 
 He has gained industry research experience at [SAIS](https://www.sais.com.cn/) and [Everlyn.ai](https://about.everlyn.ai/). Before joining KU Leuven, he received his master's degree from the University of Sydney, conducted computer vision research at the University of Electronic Science and Technology of China, and received his bachelor's degree from Harbin Engineering University.
 
