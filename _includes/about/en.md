@@ -323,6 +323,31 @@
 @media (prefers-reduced-motion: reduce) {
   .internship-alert .pulse-dot { animation: none; }
 }
+.post-container h3.pub-category {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 64px 0 26px;
+  padding: 8px 20px 10px;  /* optical centering: lowercase text sits low */
+  line-height: 1.2;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.22);
+  color: #0058b0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.post-container h2 + h3.pub-category { margin-top: 18px; }
+.post-container .pub-note { margin: -4px 0 0; color: #6e6e73; font-size: 15px; }
+.post-container .pub-note + h3.pub-category { margin-top: 18px; }
+.post-container h3.pub-category small {
+  color: #6e6e73;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
 </style>
 
 
@@ -344,6 +369,7 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
   - Diffusion Models
 - World Models
 - Unified Multimodal Models
+- Object Detection
 
 ---
 ## 📰 News
@@ -460,6 +486,10 @@ Harbin, Heilongjiang, P. R. China
 
 ---
 ## Selected Publications
+<p class="pub-note">Full list on <a href="https://scholar.google.com/citations?user=BfZECLsAAAAJ" target="_blank">Google Scholar</a>.</p>
+
+### Visual Autoregression <small>(2025 – present)</small>
+{: .pub-category}
 <div class="publications-grid">
   <div class="paper-card gold-card">
   <img src="/img/papers/2025-10-2-SoftCFG.png" alt="Paper Image" class="card-image">
@@ -475,6 +505,8 @@ Harbin, Heilongjiang, P. R. China
 </div>
 </div>
 
+### Image Editing <small>(2024)</small>
+{: .pub-category}
 <div class="paper-card gold-card">
   <div class="card-content">
     <h4><a href="https://fastdrag-site.github.io/">FastDrag: Manipulate Anything in One Step</a></h4>
@@ -488,6 +520,8 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
+### Object Detection <small>(2020 – 2023)</small>
+{: .pub-category}
 <div class="paper-card gold-card">
   <div class="card-content ">
     <h4><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Deng_Harmonious_Teacher_for_Cross-Domain_Object_Detection_CVPR_2023_paper.html">Harmonious Teacher for Cross-domain Object Detection</a></h4>
@@ -527,8 +561,10 @@ Harbin, Heilongjiang, P. R. China
   </div>
 </div>
 
-## Honors & Awards
-The Second Award of CAAI The 4th Chinese Youth Congress on Artificial Intelligence  `Shenzhen, Dec 2018` <br>
+## Grants
+- **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
+- **EuroHPC AI Factory for Science and Collaborative EU Projects** — [Next-generation Autoregressive Visual Generative Model](https://www.eurohpc-ju.europa.eu/next-generation-autoregressive-visual-generative-model_en), 80,000 H100 GPU hours on MareNostrum 5 `2025 – 2026`
+- **Flanders AI Research Program** — PhD research at KU Leuven `2025 – present`
 
 
 
