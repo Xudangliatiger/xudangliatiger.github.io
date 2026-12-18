@@ -328,7 +328,7 @@
   width: fit-content;
   align-items: center;
   gap: 8px;
-  margin: 64px 0 26px;
+  margin: 44px 0 32px;
   padding: 8px 20px 10px;  /* optical centering: lowercase text sits low */
   line-height: 1.2;
   border-radius: 999px;
