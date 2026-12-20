@@ -1,0 +1,328 @@
+<div class="vs" markdown="0">
+<style>
+/* four colour-blind-safe hues (Okabe-Ito family): See blue, Think reddish purple, Act bluish green, Predict orange */
+.vs { margin: 6px 0 34px; --see: #1f6fb2; --see-l: #56a0de; --think: #a3527f; --think-l: #d488b2; --act: #00805d; --act-l: #2fb58c; --pred: #c27a00; --pred-l: #f0b23a; }
+.vs-card { position: relative; border-radius: 22px; padding: 30px 28px 20px; background: radial-gradient(120% 140% at 50% 0%, #fbfcff 0%, #f3f6fd 55%, #f6f3fd 100%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.vs-row { position: relative; display: flex; align-items: center; gap: 18px; }
+.vs-eye { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.vs-cam, .vs-fut { position: relative; width: 120px; height: 120px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(30,40,90,.16); background: #dfe4f0; }
+.vs-cam video, .vs-fut video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vs-cam .vs-gridlines { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);
+  background-size: 30px 30px; }
+.vs-fut { box-shadow: 0 0 0 2px var(--pred-l), 0 8px 22px rgba(194,122,0,.22); }
+.vs-scenes { display: flex; gap: 6px; }
+.vs-scenes button { font: inherit; font-size: 13px; color: #86868b; background: none; border: 0; padding: 2px 6px; border-radius: 999px; cursor: pointer; transition: color .2s, background .2s; }
+.vs-scenes button:hover { color: #1d1d1f; }
+.vs-scenes button.on { color: #1d1d1f; background: rgba(0,0,0,.06); font-weight: 600; }
+.vs-stream { flex: 1 1 auto; min-width: 0; height: 54px; padding-top: 20px; box-sizing: border-box; overflow: hidden; display: flex; justify-content: flex-end; align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.vs-track { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+.vs-t { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 2.5px; animation: vs-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.vs-t.g { box-shadow: 0 0 0 1.5px var(--pred-l); }
+/* one video frame = 16 tokens that enter together, stamped with the frame's time */
+.vs-fr { position: relative; flex: 0 0 auto; display: flex; gap: 1px; animation: vs-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.vs-fr { animation: none; }
+.vs-fr .vs-t { animation: none; }
+.vs-fr::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 3px; border: 1px solid rgba(31,111,178,.35); border-bottom: 0; border-radius: 2px 2px 0 0; }
+.vs-fr b { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--see); white-space: nowrap; }
+.vs-fr.g::before { border-color: var(--pred-l); }
+.vs-fr.g b { color: var(--pred); }
+.vs-fr.pair { flex-direction: column; gap: 2px; }
+.vs-fr.pair::before { top: -6px; border-color: var(--pred-l); }
+.vs-fr.pair b { top: -21px; color: var(--pred); }
+.vs-line { display: flex; gap: 1px; }
+/* Act is green: action tokens, the action text and the Act switch */
+.vs-t.w.a, .vs-gw.a { color: var(--act); box-shadow: 0 1px 3px rgba(0,128,93,.28); }
+.vs.m1 .vs-words { color: var(--think); } .vs.m2 .vs-words { color: var(--act); }
+.vs.m0 .vs-pill { background: linear-gradient(135deg, var(--see-l), var(--see)); box-shadow: 0 4px 14px rgba(31,111,178,.32); }
+.vs.m1 .vs-pill { background: linear-gradient(135deg, var(--think-l), var(--think)); box-shadow: 0 4px 14px rgba(163,82,127,.32); }
+.vs.m2 .vs-pill { background: linear-gradient(135deg, var(--act-l), var(--act)); box-shadow: 0 4px 14px rgba(0,128,93,.32); }
+.vs.m3 .vs-pill { background: linear-gradient(135deg, var(--pred-l), var(--pred)); box-shadow: 0 4px 14px rgba(194,122,0,.32); }
+/* while predicting, the camera is still on: See stays lit too */
+.vs .vs-pill2, .vs.m3 .vs-pill2 { background: linear-gradient(135deg, var(--see-l), var(--see)); box-shadow: 0 4px 14px rgba(31,111,178,.32); opacity: 0; }
+.vs.m3 .vs-pill2 { opacity: 1; }
+.vs-t.w, .vs-gw { width: auto; height: auto; padding: 4px 8px; border-radius: 999px; font-size: 13px; line-height: 1; font-weight: 600; color: var(--think); background: #fff; box-shadow: 0 1px 3px rgba(163,82,127,.22); white-space: nowrap; }
+@keyframes vs-in { from { opacity: 0; transform: translateY(8px) scale(.4); } to { opacity: 1; transform: none; } }
+/* the model: a liquid orb that takes the colour of the token it is producing.
+   --o1/--o2/--o3 are animatable colours, so it melts from one hue into the next */
+@property --o1 { syntax: '<color>'; inherits: true; initial-value: #56a0de; }
+@property --o2 { syntax: '<color>'; inherits: true; initial-value: #1f6fb2; }
+@property --o3 { syntax: '<color>'; inherits: true; initial-value: #9fd0f5; }
+.vs { --o1: var(--see-l); --o2: var(--see); --o3: #9fd0f5; --loop: var(--see); transition: --o1 .9s ease, --o2 .9s ease, --o3 .9s ease; }
+.vs.m1 { --o1: var(--think-l); --o2: var(--think); --o3: #f3c3dc; --loop: var(--think); }
+.vs.m2 { --o1: var(--act-l); --o2: var(--act); --o3: #a6e6cf; --loop: var(--act); }
+.vs.m3 { --o1: var(--pred-l); --o2: var(--see); --o3: var(--see-l); --loop: var(--pred); }   /* predicting while still seeing: blue and amber swirl together */
+.vs-orb { position: relative; flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 62%, var(--o1) 0%, var(--o2) 88%);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--o2) 42%, transparent);
+  animation: vs-breathe 4s ease-in-out infinite; }
+.vs-core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.vs-core::before { content: ""; position: absolute; inset: -30%; filter: blur(4px); animation: vs-spin 7s linear infinite;
+  background: conic-gradient(from 0deg, var(--o3) 0%, var(--o2) 18%, var(--o2) 36%, var(--o1) 48%, var(--o1) 84%, var(--o3) 100%); }
+.vs-core::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 32%), radial-gradient(circle at 70% 85%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 40%); }
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+
+@keyframes vs-breathe { 50% { transform: scale(1.04); box-shadow: 0 10px 36px color-mix(in srgb, var(--o2) 55%, transparent); } }
+.vs-arrow { flex: 0 0 auto; width: 18px; height: 1.5px; background: linear-gradient(90deg, rgba(124,92,255,.5), rgba(124,92,255,0)); }
+.vs-result { position: relative; flex: 0 0 124px; height: 120px; display: flex; align-items: center; justify-content: center; }
+.vs-result > * { position: absolute; transition: opacity .35s ease, transform .35s ease; }
+.vs-result .off { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.vs-words { font-size: 15px; line-height: 1.4; font-weight: 600; color: #1d1d1f; text-align: center; width: 124px; }
+.vs-words em { font-style: normal; animation: vs-fade .3s ease both; }
+@keyframes vs-fade { from { opacity: 0; } to { opacity: 1; } }
+/* the autoregressive loop: every generated token is fed back to the end of the sequence */
+.vs-loop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.vs-loop-path { fill: none; stroke: url(#vs-lg); stroke-width: 1.75; stroke-linecap: round; opacity: .55; transition: opacity .25s, stroke-width .25s; }
+.vs-loop.on .vs-loop-path { opacity: 1; stroke-width: 2.25; }
+.vs-loop .vs-ah path { fill: var(--loop); stroke: var(--loop); stroke-width: 1; stroke-linejoin: round; }
+.vs-ghost { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; }
+.vs-ghost.f { display: grid; grid-template-columns: repeat(4, 4px); grid-auto-rows: 4px; gap: 1px; padding: 2px; background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(194,122,0,.4), 0 0 0 1.5px var(--pred-l); }
+.vs-ghost.f i { display: block; border-radius: 1px; }
+.vs-modes { position: relative; display: flex; width: max-content; margin: 26px auto 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.8); box-shadow: 0 1px 2px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.05); }
+.vs-modes button { position: relative; z-index: 1; font: inherit; font-size: 14px; font-weight: 600; color: #6e6e73; background: none; border: 0; padding: 7px 20px; border-radius: 999px; cursor: pointer; transition: color .25s; }
+.vs-modes button.on { color: #fff; }
+.vs-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: 999px; background: linear-gradient(135deg, #5b8cff, #7c5cff); box-shadow: 0 4px 14px rgba(91,92,255,.35); transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), background .35s, box-shadow .35s; }
+@media (max-width: 640px) {
+  .vs-card { padding: 24px 14px 18px; }
+  .vs-row { gap: 10px; }
+  .vs-cam, .vs-fut { width: 84px; height: 84px; }
+  .vs-cam .vs-gridlines { background-size: 21px 21px; }
+  .vs-result { flex-basis: 86px; height: 84px; } .vs-words { width: 86px; font-size: 13px; }
+  .vs-modes button { padding: 7px 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .vs-t, .vs-orb, .vs-words em, .vs-core::before { animation: none; } }
+</style>
+<div class="vs-card">
+  <div class="vs-row">
+    <svg class="vs-loop" aria-hidden="true">
+      <defs>
+        <linearGradient id="vs-lg" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--loop)" stop-opacity=".12"/><stop offset=".5" style="stop-color:var(--loop)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--loop)"/></linearGradient>
+        <marker id="vs-ah" class="vs-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.5 L8.5 5 L1.5 8.5 Z"/></marker>
+      </defs>
+      <path class="vs-loop-path" marker-end="url(#vs-ah)"/>
+    </svg>
+    <div class="vs-eye">
+      <div class="vs-cam">
+        <video class="vs-in" muted playsinline preload="auto" aria-label="first-person input video"></video>
+        <div class="vs-gridlines"></div>
+      </div>
+      <div class="vs-scenes">
+        <button type="button" data-s="0">dog walk</button>
+        <button type="button" data-s="1">horse ride</button>
+        <button type="button" data-s="2">coffee</button>
+      </div>
+    </div>
+    <div class="vs-stream"><div class="vs-track"></div></div>
+    <div class="vs-orb" title="one network, trained only to predict the next token"><i class="vs-core"></i></div>
+    <div class="vs-arrow"></div>
+    <div class="vs-result">
+      <div class="vs-words"></div>
+      <div class="vs-fut off"><video muted playsinline preload="auto" aria-label="expected next moment"></video></div>
+    </div>
+  </div>
+  <div class="vs-modes" role="tablist">
+    <span class="vs-pill vs-pill2"></span>
+    <span class="vs-pill"></span>
+    <button type="button" data-m="0">See</button>
+    <button type="button" data-m="1">Think</button>
+    <button type="button" data-m="2">Act</button>
+    <button type="button" data-m="3">Predict</button>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.vs'); if (!root) return;
+  var BASE = '{{ site.baseurl }}/img/vision/';
+  var SCENES = [
+    /* text the model writes: think, think, act, then (after predicting and seeing again) think, think */
+    { src: 'dog.mp4',    words: [['two', 'dogs', 'on', 'a', 'path'], ['they', 'want', 'to', 'run'], ['hold', 'the', 'leash'], ['they', 'slow', 'down'], ['ok,', 'got', 'them']] },
+    { src: 'horse.mp4',  words: [['riding', 'behind', 'a', 'rider'], ['the', 'trail', 'goes', 'on'], ['keep', 'pace'], ['still', 'right', 'behind', 'her'], ['ok,', 'steady', 'now']] },
+    { src: 'coffee.mp4', words: [['coffee', 'in', 'my', 'hand'], ['it', 'might', 'spill'], ['walk', 'steady'], ['the', 'cup', 'stays', 'level'], ['ok,', 'no', 'spill']] }
+  ];
+  /* one episode on the video's own clock (fractions of its duration); the switch shows the kind of token being produced:
+     See = frames streaming in, Think = text, Act = action text, Predict = predicted frames. It is done when the video ends. */
+  /* Think, Act and Predict each get about the same share of time, so each is easy to follow */
+  var STEPS = [{ b: 0, at: 0 }, { b: 1, w: 0, at: .07 }, { b: 1, w: 1, at: .17 }, { b: 2, w: 2, at: .27 }, { b: 3, at: .47 },
+               { b: 0, at: .67 }, { b: 1, w: 3, at: .75 }, { b: 1, w: 4, at: .86 }];
+  var N = 4, MAXTOK = 48, FRAME_MS = 500, GAP = 3;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var row = root.querySelector('.vs-row'), video = root.querySelector('video.vs-in');
+  var futBox = root.querySelector('.vs-fut'), fut = futBox.querySelector('video');
+  var stream = root.querySelector('.vs-stream'), track = root.querySelector('.vs-track'), orb = root.querySelector('.vs-orb');
+  var words = root.querySelector('.vs-words'), loopSvg = root.querySelector('.vs-loop'), loopPath = root.querySelector('.vs-loop-path');
+  var pill = root.querySelector('.vs-pill:not(.vs-pill2)'), pill2 = root.querySelector('.vs-pill2'), modeBtns = root.querySelectorAll('.vs-modes button'), sceneBtns = root.querySelectorAll('.vs-scenes button');
+  var cv = document.createElement('canvas'); cv.width = cv.height = N * 4;
+  var ctx = cv.getContext('2d', { willReadFrequently: true });
+
+  /* N x N patch colours of the current frame */
+  function patches(src) {
+    try { ctx.drawImage(src, 0, 0, cv.width, cv.height); var d = ctx.getImageData(0, 0, cv.width, cv.height).data; }
+    catch (e) { return null; }
+    var res = [];
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var R = 0, G = 0, B = 0;
+      for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) { var i = ((r * 4 + y) * cv.width + c * 4 + x) * 4; R += d[i]; G += d[i + 1]; B += d[i + 2]; }
+      res.push('rgb(' + (R >> 4) + ',' + (G >> 4) + ',' + (B >> 4) + ')');
+    }
+    return res;
+  }
+  /* each generated token: the orb lights up */
+  function tick() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.3) saturate(1.2)' }, { filter: 'none' }], { duration: 420, easing: 'ease-out' }); }
+  /* each incoming frame: the orb takes a small sip of light */
+  function sip() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.22) saturate(1.15)' }, { filter: 'none' }], { duration: 380, easing: 'ease-out' }); }
+
+  /* the sequence moves like a conveyor: each new token slides everything left at the video's pace */
+  function push(el, ms) {
+    track.appendChild(el);
+    while (track.children.length > MAXTOK) track.removeChild(track.firstChild);
+    if (reduce) return;
+    var w = el.getBoundingClientRect().width + GAP, cur = 0, m = getComputedStyle(track).transform;
+    if (m && m !== 'none') cur = new DOMMatrixReadOnly(m).m41;
+    track.style.transition = 'none'; track.style.transform = 'translateX(' + (cur + w) + 'px)';
+    void track.offsetWidth;
+    track.style.transition = 'transform ' + ms + 'ms linear'; track.style.transform = 'translateX(0)';
+  }
+  function line(cols, pred) {
+    var l = document.createElement('span'); l.className = 'vs-line';
+    cols.forEach(function (c) { var t = document.createElement('span'); t.className = 'vs-t' + (pred ? ' g' : ''); t.style.background = c; l.appendChild(t); });
+    return l;
+  }
+  function stamp(f, sec) { var b = document.createElement('b'); b.textContent = sec.toFixed(1) + 's'; f.appendChild(b); }
+  /* one video frame = 16 tokens entering together, stamped with the frame's time */
+  function frameTok(cols, sec) {
+    var f = document.createElement('span'); f.className = 'vs-fr';
+    f.title = 'video frame at ' + sec.toFixed(1) + ' s · 16 tokens in parallel';
+    f.appendChild(line(cols)); stamp(f, sec); push(f, FRAME_MS);
+  }
+  /* a predicted frame and the real frame for the same moment, entering the model together */
+  function pairTok(pred, real, sec) {
+    var f = document.createElement('span'); f.className = 'vs-fr pair';
+    f.title = 'predicted (top) and real (bottom) frame at ' + sec.toFixed(1) + ' s, entering together';
+    f.appendChild(line(pred, true)); f.appendChild(line(real)); stamp(f, sec); push(f, FRAME_MS);
+  }
+  function wordTok(w, act) { var t = document.createElement('span'); t.className = 'vs-t w' + (act ? ' a' : ''); t.textContent = w; push(t, 220); }
+
+  /* geometry of the feedback loop: a clean arch over the model, landing on the tail of the sequence */
+  var P = null;
+  function layout() {
+    var R = row.getBoundingClientRect(), o = orb.getBoundingClientRect(), s = stream.getBoundingClientRect();
+    var r = o.height / 2, cx = o.left - R.left + r, cy = o.top - R.top + r, ro = r + 9, a = -25 * Math.PI / 180;
+    var sx = cx + ro * Math.cos(a), sy = cy + ro * Math.sin(a);
+    var ex = s.right - R.left - 5, ey = s.top - R.top + 37, top = cy - r - 30;
+    loopPath.setAttribute('d', 'M' + sx + ',' + sy + ' C' + (sx + 12) + ',' + top + ' ' + ex + ',' + top + ' ' + ex + ',' + (ey - 11));
+    var lg = root.querySelector('#vs-lg'); lg.setAttribute('x1', sx); lg.setAttribute('x2', ex); lg.setAttribute('y1', 0); lg.setAttribute('y2', 0);
+    var L = loopPath.getTotalLength(); P = [];
+    for (var i = 0; i <= 24; i++) { var p = loopPath.getPointAtLength(L * i / 24); P.push([p.x, p.y]); }
+    P.push([ex, ey]);
+  }
+  /* a generated token travels along the loop, then joins the sequence */
+  function fly(el, ms, done) {
+    if (reduce || !P || !el.animate) { done(); return; }
+    row.appendChild(el);
+    var w = el.offsetWidth / 2, h = el.offsetHeight / 2;
+    var kf = P.map(function (p, i) { return { transform: 'translate(' + (p[0] - w) + 'px,' + (p[1] - h) + 'px) scale(' + (i === 0 ? .5 : i === P.length - 1 ? .7 : 1) + ')', opacity: i === 0 ? 0 : 1 }; });
+    loopSvg.classList.add('on');
+    var a = el.animate(kf, { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)' });
+    a.onfinish = function () { el.remove(); loopSvg.classList.remove('on'); done(); };
+  }
+
+  var timers = [], gen = 0, scene = 0, nextStep = 0, speaking = false, clock = null, frameT = null, curB = 0;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function cancel() { gen++; speaking = false; timers.forEach(clearTimeout); timers = []; row.querySelectorAll('.vs-ghost').forEach(function (g) { g.remove(); }); loopSvg.classList.remove('on'); }
+  function movePill(b) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)'; }
+  function setPill(bi) { curB = bi; root.className = 'vs m' + bi; modeBtns.forEach(function (b) { var m = +b.dataset.m; b.classList.toggle('on', m === bi || (bi === 3 && m === 0)); }); movePill(modeBtns[bi]);
+    pill2.style.width = modeBtns[0].offsetWidth + 'px'; pill2.style.transform = 'translateX(' + (modeBtns[0].offsetLeft - 4) + 'px)'; }
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  /* the camera streams in at the video's pace; while the model is writing text, frames are held back */
+  function frameIn() { if (speaking || video.paused || video.readyState < 2) return; var p = patches(video); if (p) { frameTok(p, video.currentTime); sip(); } }
+
+  function runStep(i) {
+    cancel(); var my = gen, st = STEPS[i], D = video.duration;
+    setPill(st.b);
+    var end = (i + 1 < STEPS.length ? STEPS[i + 1].at : .97) * D;
+    var budget = Math.max(.6, end - video.currentTime) * 1000;           /* everything must fit before the next step */
+    var done = function () { if (my === gen) speaking = false; };
+    if (st.b === 0) {                                                      /* See: only the camera's frames stream in */
+      fut.pause(); futBox.classList.add('off'); words.classList.remove('off'); words.innerHTML = '';
+    } else if (st.b !== 3) {                                               /* Think / Act: text, one token at a time */
+      fut.pause(); futBox.classList.add('off'); words.classList.remove('off'); words.innerHTML = '';
+      var ws = SCENES[scene].words[st.w], k = 0;
+      var iv = Math.min(340, Math.max(160, budget * .85 / ws.length)), flyMs = Math.min(260, iv - 30);
+      speaking = true;
+      (function step() {
+        if (my !== gen) return;
+        if (k >= ws.length) return;                                    /* the text stays up until the next step */
+        var w = ws[k++]; tick();
+        words.insertAdjacentHTML('beforeend', (k > 1 ? ' ' : '') + '<em>' + w + '</em>');
+        var g = document.createElement('span'); g.className = 'vs-ghost vs-gw' + (st.b === 2 ? ' a' : ''); g.textContent = w;
+        fly(g, flyMs, function () { if (my !== gen) return; wordTok(w, st.b === 2); later(step, iv - flyMs); });
+      })();
+    } else {                                                               /* Predict: the next moment; prediction and reality then enter together */
+      words.classList.add('off'); futBox.classList.remove('off');
+      speaking = true;
+      var ROUNDS = 3, rounds = 0, per = budget / ROUNDS;
+      (function round() {
+        if (my !== gen) return;
+        if (rounds++ >= ROUNDS) { done(); return; }
+        var lead = Math.min(.6, per / 1000 * .6), tp = Math.min(video.currentTime + lead, D - .05), t0 = performance.now();
+        var onSeek = function () {
+          fut.removeEventListener('seeked', onSeek);
+          if (my !== gen) return;
+          var exp = patches(fut); play(fut); tick();
+          var g = document.createElement('span'); g.className = 'vs-ghost f';
+          (exp || []).forEach(function (c) { var q = document.createElement('i'); q.style.background = c; g.appendChild(q); });
+          fly(g, 280, function () {});
+          later(function () {
+            if (my !== gen) return;
+            var act = patches(video);
+            if (act && exp) { pairTok(exp, act, video.currentTime); sip(); tick(); }
+            later(round, Math.max(0, per - (performance.now() - t0)));
+          }, Math.max(0, (tp - video.currentTime) * 1000));
+        };
+        fut.pause(); fut.addEventListener('seeked', onSeek);
+        try { fut.currentTime = tp; } catch (e) { onSeek(); }
+      })();
+    }
+  }
+
+  /* the episode follows the video: each step starts at its moment, and the scene ends with the video */
+  function drive() {
+    var D = video.duration;
+    if (D && !video.paused) while (nextStep < STEPS.length && video.currentTime >= STEPS[nextStep].at * D) runStep(nextStep++);
+  }
+  function startClock() { if (!clock) clock = setInterval(drive, 50); if (!frameT) frameT = setInterval(frameIn, FRAME_MS); }
+  function stopClock() { clearInterval(clock); clock = null; clearInterval(frameT); frameT = null; }
+  video.addEventListener('ended', function () { cancel(); later(function () { setScene((scene + 1) % SCENES.length); }, 900); });
+
+  function setScene(s) {
+    cancel(); scene = s; nextStep = 0;
+    track.innerHTML = ''; track.style.transition = 'none'; track.style.transform = 'none';   /* a new scene starts a fresh sequence */
+    sceneBtns.forEach(function (b) { b.classList.toggle('on', +b.dataset.s === s); });
+    words.innerHTML = ''; futBox.classList.add('off'); words.classList.remove('off'); setPill(0);
+    video.src = BASE + SCENES[s].src; fut.src = video.src;
+    video.currentTime = 0; play(video); layout(); startClock();
+  }
+  /* jump to that step: the video seeks to the step's moment */
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () {
+    var i = 0; while (i < STEPS.length && STEPS[i].b !== +b.dataset.m) i++;
+    if (!video.duration) return;
+    cancel(); nextStep = i; video.currentTime = STEPS[i].at * video.duration; play(video);
+  }); });
+  sceneBtns.forEach(function (b) { b.addEventListener('click', function () { setScene(+b.dataset.s); }); });
+  window.addEventListener('resize', function () { layout(); movePill(modeBtns[curB]); });
+
+  /* start when scrolled into view; pause everything when it leaves */
+  var started = false;
+  function onView(vis) {
+    if (vis && !started) { started = true; setScene(0); return; }
+    if (!started) return;
+    if (vis) { play(video); layout(); startClock(); }
+    else { video.pause(); fut.pause(); stopClock(); }
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onView(es[0].isIntersecting); }, { threshold: .25 }).observe(root);
+  else onView(true);
+})();
+</script>
+</div>

@@ -548,6 +548,11 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
 </div>
 
 ---
+## Research Vision
+
+{% include vision-stream.html %}
+
+---
 ## Research Interests:
 - Generative Models
   - Pixel-space Generation
