@@ -32,6 +32,9 @@
 .vs-fr.pair::before { top: -6px; border-color: var(--pred-l); }
 .vs-fr.pair b { top: -21px; color: var(--pred); }
 .vs-line { display: flex; gap: 1px; }
+.vs-fr.pair.miss { animation: vs-shake .4s ease both; }
+.vs-fr.pair.miss .vs-t.g { opacity: .45; }
+@keyframes vs-shake { 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(1px); } }
 /* Act is green: action tokens, the action text and the Act switch */
 .vs-t.w.a, .vs-gw.a { color: var(--act); box-shadow: 0 1px 3px rgba(0,128,93,.28); }
 .vs.m1 .vs-words { color: var(--think); } .vs.m2 .vs-words { color: var(--act); }
@@ -79,9 +82,25 @@
 .vs-ghost { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; }
 .vs-ghost.f { display: grid; grid-template-columns: repeat(4, 4px); grid-auto-rows: 4px; gap: 1px; padding: 2px; background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(194,122,0,.4), 0 0 0 1.5px var(--pred-l); }
 .vs-ghost.f i { display: block; border-radius: 1px; }
-.vs-modes { position: relative; display: flex; width: max-content; margin: 26px auto 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.8); box-shadow: 0 1px 2px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.05); }
-.vs-modes button { position: relative; z-index: 1; font: inherit; font-size: 14px; font-weight: 600; color: #6e6e73; background: none; border: 0; padding: 7px 20px; border-radius: 999px; cursor: pointer; transition: color .25s; }
-.vs-modes button.on { color: #fff; }
+/* timeline: drag to any moment; segments are coloured by what the model produces there */
+.vs-bar { display: flex; align-items: center; gap: 10px; margin: 22px 2px 0; }
+.vs-play { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), inset 0 0 0 1px rgba(0,0,0,.05); color: #1d1d1f; }
+.vs-play svg { width: 13px; height: 13px; fill: currentColor; }
+.vs-play .i-play { display: none; } .vs.paused .vs-play .i-play { display: block; } .vs.paused .vs-play .i-pause { display: none; }
+.vs-scrub { position: relative; flex: 1 1 auto; height: 26px; cursor: pointer; touch-action: none; outline: none; }
+.vs-segs { position: absolute; inset: 0; pointer-events: none; }
+.vs-segs i { position: absolute; top: 11px; height: 4px; border-radius: 2px; opacity: .22; }
+.vs-fill i { opacity: 1; }
+.vs-seg0 { background: var(--see); } .vs-seg1 { background: var(--think); } .vs-seg2 { background: var(--act); } .vs-seg3 { background: linear-gradient(90deg, var(--see), var(--pred) 35%); }
+.vs-knob { position: absolute; top: 6px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25), 0 0 0 2.5px var(--o2); transition: box-shadow .9s; }
+.vs-scrub:active .vs-knob, .vs-scrub:focus-visible .vs-knob { transform: scale(1.2); }
+.vs-fut.miss video { filter: grayscale(.9) brightness(.85); }
+.vs-fut video { transition: filter .4s; }
+/* shows what the model is producing; it is an indicator, not a control */
+.vs-modes { position: relative; display: flex; width: max-content; margin: 16px auto 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.8); box-shadow: 0 1px 2px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.05); pointer-events: none; user-select: none; }
+.vs-mode { position: relative; z-index: 1; font-size: 14px; font-weight: 600; color: #6e6e73; padding: 7px 20px; border-radius: 999px; transition: color .25s; }
+.vs-mode.on { color: #fff; }
 .vs-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: 999px; background: linear-gradient(135deg, #5b8cff, #7c5cff); box-shadow: 0 4px 14px rgba(91,92,255,.35); transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), background .35s, box-shadow .35s; }
 @media (max-width: 640px) {
   .vs-card { padding: 24px 14px 18px; }
@@ -89,7 +108,7 @@
   .vs-cam, .vs-fut { width: 84px; height: 84px; }
   .vs-cam .vs-gridlines { background-size: 21px 21px; }
   .vs-result { flex-basis: 86px; height: 84px; } .vs-words { width: 86px; font-size: 13px; }
-  .vs-modes button { padding: 7px 11px; font-size: 13px; }
+  .vs-mode { padding: 7px 11px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .vs-t, .vs-orb, .vs-words em, .vs-core::before { animation: none; } }
 </style>
@@ -110,7 +129,7 @@
       <div class="vs-scenes">
         <button type="button" data-s="0">dog walk</button>
         <button type="button" data-s="1">horse ride</button>
-        <button type="button" data-s="2">coffee</button>
+        <button type="button" data-s="2">kick ball</button>
       </div>
     </div>
     <div class="vs-stream"><div class="vs-track"></div></div>
@@ -121,13 +140,19 @@
       <div class="vs-fut off"><video muted playsinline preload="auto" aria-label="expected next moment"></video></div>
     </div>
   </div>
-  <div class="vs-modes" role="tablist">
+  <div class="vs-bar">
+    <button type="button" class="vs-play" aria-label="pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+    <div class="vs-scrub" role="slider" tabindex="0" aria-label="timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="vs-segs"></div><div class="vs-segs vs-fill"></div><div class="vs-knob"></div>
+    </div>
+  </div>
+  <div class="vs-modes" aria-hidden="true">
     <span class="vs-pill vs-pill2"></span>
     <span class="vs-pill"></span>
-    <button type="button" data-m="0">See</button>
-    <button type="button" data-m="1">Think</button>
-    <button type="button" data-m="2">Act</button>
-    <button type="button" data-m="3">Predict</button>
+    <span class="vs-mode" data-m="0">See</span>
+    <span class="vs-mode" data-m="1">Think</span>
+    <span class="vs-mode" data-m="2">Act</span>
+    <span class="vs-mode" data-m="3">Predict</span>
   </div>
 </div>
 <script>
@@ -138,24 +163,30 @@
     /* text the model writes: think, think, act, then (after predicting and seeing again) think, think */
     { src: 'dog.mp4',    words: [['two', 'dogs', 'on', 'a', 'path'], ['they', 'want', 'to', 'run'], ['hold', 'the', 'leash'], ['they', 'slow', 'down'], ['ok,', 'got', 'them']] },
     { src: 'horse.mp4',  words: [['riding', 'behind', 'a', 'rider'], ['the', 'trail', 'goes', 'on'], ['keep', 'pace'], ['still', 'right', 'behind', 'her'], ['ok,', 'steady', 'now']] },
-    { src: 'coffee.mp4', words: [['coffee', 'in', 'my', 'hand'], ['it', 'might', 'spill'], ['walk', 'steady'], ['the', 'cup', 'stays', 'level'], ['ok,', 'no', 'spill']] }
+    /* a small surprise: the ball does not stop where expected, and the plan is corrected */
+    /* kick at ~1.2 s; the ball rolls much further than expected; the camera starts to run after it at ~4.7 s */
+    { src: 'ball.mp4', words: [['kick', 'it', 'gently'], ['it', 'should', 'stop', 'on', 'the', 'grass'], ['damn,', 'kicked', 'too', 'hard'], ['run', 'and', 'catch', 'it']],
+      steps: [{ b: 0, at: 0 }, { b: 2, w: 0, at: .02 }, { b: 1, w: 1, at: .139 }, { b: 3, at: .278, expect: [2.2, 2.4, 2.6] }, { b: 1, w: 2, at: .406 }, { b: 2, w: 3, at: .507 }] }
   ];
-  /* one episode on the video's own clock (fractions of its duration); the switch shows the kind of token being produced:
-     See = frames streaming in, Think = text, Act = action text, Predict = predicted frames. It is done when the video ends. */
-  /* Think, Act and Predict each get about the same share of time, so each is easy to follow */
+  /* one episode on the video's own clock (fractions of its duration). The switch shows the kind of token being produced:
+     See = frames streaming in, Think = text, Act = action text, Predict = predicted frames (with the real ones).
+     Think, Act and Predict get about the same share of time. */
   var STEPS = [{ b: 0, at: 0 }, { b: 1, w: 0, at: .07 }, { b: 1, w: 1, at: .17 }, { b: 2, w: 2, at: .27 }, { b: 3, at: .47 },
                { b: 0, at: .67 }, { b: 1, w: 3, at: .75 }, { b: 1, w: 4, at: .86 }];
-  var N = 4, MAXTOK = 48, FRAME_MS = 500, GAP = 3;
+  var N = 4, MAXTOK = 48, FRAME = .5, FLY = .26, GAP = 3, ROUNDS = 3;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var row = root.querySelector('.vs-row'), video = root.querySelector('video.vs-in');
   var futBox = root.querySelector('.vs-fut'), fut = futBox.querySelector('video');
   var stream = root.querySelector('.vs-stream'), track = root.querySelector('.vs-track'), orb = root.querySelector('.vs-orb');
   var words = root.querySelector('.vs-words'), loopSvg = root.querySelector('.vs-loop'), loopPath = root.querySelector('.vs-loop-path');
-  var pill = root.querySelector('.vs-pill:not(.vs-pill2)'), pill2 = root.querySelector('.vs-pill2'), modeBtns = root.querySelectorAll('.vs-modes button'), sceneBtns = root.querySelectorAll('.vs-scenes button');
+  var pill = root.querySelector('.vs-pill:not(.vs-pill2)'), pill2 = root.querySelector('.vs-pill2');
+  var modeBtns = root.querySelectorAll('.vs-mode'), sceneBtns = root.querySelectorAll('.vs-scenes button');
+  var scrub = root.querySelector('.vs-scrub'), segs = root.querySelectorAll('.vs-segs'), fill = root.querySelector('.vs-fill'), knob = root.querySelector('.vs-knob');
+  var playBtn = root.querySelector('.vs-play');
   var cv = document.createElement('canvas'); cv.width = cv.height = N * 4;
   var ctx = cv.getContext('2d', { willReadFrequently: true });
 
-  /* N x N patch colours of the current frame */
+  /* N x N patch colours of a frame */
   function patches(src) {
     try { ctx.drawImage(src, 0, 0, cv.width, cv.height); var d = ctx.getImageData(0, 0, cv.width, cv.height).data; }
     catch (e) { return null; }
@@ -167,44 +198,94 @@
     }
     return res;
   }
-  /* each generated token: the orb lights up */
-  function tick() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.3) saturate(1.2)' }, { filter: 'none' }], { duration: 420, easing: 'ease-out' }); }
-  /* each incoming frame: the orb takes a small sip of light */
-  function sip() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.22) saturate(1.15)' }, { filter: 'none' }], { duration: 380, easing: 'ease-out' }); }
 
-  /* the sequence moves like a conveyor: each new token slides everything left at the video's pace */
-  function push(el, ms) {
-    track.appendChild(el);
-    while (track.children.length > MAXTOK) track.removeChild(track.firstChild);
-    if (reduce) return;
-    var w = el.getBoundingClientRect().width + GAP, cur = 0, m = getComputedStyle(track).transform;
-    if (m && m !== 'none') cur = new DOMMatrixReadOnly(m).m41;
-    track.style.transition = 'none'; track.style.transform = 'translateX(' + (cur + w) + 'px)';
-    void track.offsetWidth;
-    track.style.transition = 'transform ' + ms + 'ms linear'; track.style.transform = 'translateX(0)';
+  /* ---------- the episode as a fixed timeline of tokens, so any moment can be shown exactly ---------- */
+  function sceneSteps(sc) { return sc.steps || STEPS; }
+  function stepEnd(st, i, D) { return i + 1 < st.length ? st[i + 1].at * D : D; }
+  function plan(sc, D) {
+    var st = sceneSteps(sc), ev = [], need = [];
+    st.forEach(function (s, i) {
+      var a = s.at * D, e = stepEnd(st, i, D), len = e - a;
+      if (s.b === 0) { for (var t = a + .1; t < e - .05; t += FRAME) { ev.push({ t: t, k: 'f', s: t }); need.push(t); } }
+      else if (s.b !== 3) {
+        var ws = sc.words[s.w], iv = Math.min(.34, Math.max(.16, (len - .3) * .85 / ws.length));
+        ws.forEach(function (w, j) { ev.push({ t: a + .15 + FLY + j * iv, k: 'w', w: w, act: s.b === 2, step: i }); });
+      } else {
+        var per = len / ROUNDS;
+        for (var r = 0; r < ROUNDS; r++) {
+          var tr = a + per * r + (s.expect ? per * .8 : Math.min(.6, per * .6));
+          var tp = s.expect ? s.expect[r] : Math.min(tr + .12, D - .05);
+          ev.push({ t: tr, k: 'p', s: tr, tp: tp, r: r, r0: a + per * r, miss: !!s.expect && r === ROUNDS - 1, step: i });
+          need.push(tr, tp);
+        }
+      }
+    });
+    ev.sort(function (x, y) { return x.t - y.t; });
+    return { ev: ev, need: need, st: st, D: D };
   }
+  /* sample every frame the timeline needs with a hidden copy of the video */
+  /* each clip is fetched once and played from memory, so every moment can be scrubbed to */
+  var blobs = {};
+  function clip(i) {
+    if (!blobs[i]) blobs[i] = fetch(BASE + SCENES[i].src).then(function (r) { return r.blob(); })
+      .then(function (b) { return URL.createObjectURL(b); }, function () { return BASE + SCENES[i].src; });
+    return blobs[i];
+  }
+  var cache = {};
+  function build(i) {
+    if (cache[i]) return cache[i];
+    cache[i] = clip(i).then(function (url) { return new Promise(function (resolve) {
+      var pr = document.createElement('video'); pr.muted = true; pr.preload = 'auto'; pr.playsInline = true; pr.src = url;
+      pr.addEventListener('loadeddata', function () {
+        var P = plan(SCENES[i], pr.duration), col = {}, ts = P.need.slice().sort(function (a, b) { return a - b; }), k = 0;
+        var next = function () {
+          if (k >= ts.length) {
+            P.ev.forEach(function (e) { if (e.k === 'f') e.c = col[e.s]; if (e.k === 'p') { e.rc = col[e.s]; e.pc = col[e.tp]; } });
+            P.ev = P.ev.filter(function (e) { return e.k === 'w' || (e.c || (e.rc && e.pc)); });
+            P.url = url; pr.removeAttribute('src'); pr.load(); resolve(P); return;
+          }
+          var t = ts[k++];
+          var done = function () { pr.removeEventListener('seeked', done); col[t] = patches(pr); next(); };
+          pr.addEventListener('seeked', done); pr.currentTime = t;
+        };
+        next();
+      }, { once: true });
+    }); });
+    return cache[i];
+  }
+
+  /* ---------- drawing tokens ---------- */
   function line(cols, pred) {
     var l = document.createElement('span'); l.className = 'vs-line';
     cols.forEach(function (c) { var t = document.createElement('span'); t.className = 'vs-t' + (pred ? ' g' : ''); t.style.background = c; l.appendChild(t); });
     return l;
   }
-  function stamp(f, sec) { var b = document.createElement('b'); b.textContent = sec.toFixed(1) + 's'; f.appendChild(b); }
-  /* one video frame = 16 tokens entering together, stamped with the frame's time */
-  function frameTok(cols, sec) {
-    var f = document.createElement('span'); f.className = 'vs-fr';
-    f.title = 'video frame at ' + sec.toFixed(1) + ' s · 16 tokens in parallel';
-    f.appendChild(line(cols)); stamp(f, sec); push(f, FRAME_MS);
+  function stamp(f, txt) { var b = document.createElement('b'); b.textContent = txt; f.appendChild(b); }
+  function el(e) {
+    var f = document.createElement('span');
+    if (e.k === 'f') { f.className = 'vs-fr'; f.title = 'video frame at ' + e.s.toFixed(1) + ' s · 16 tokens in parallel'; f.appendChild(line(e.c)); stamp(f, e.s.toFixed(1) + 's'); }
+    else if (e.k === 'p') { f.className = 'vs-fr pair' + (e.miss ? ' miss' : ''); f.title = 'predicted (top) and real (bottom) frame at ' + e.s.toFixed(1) + ' s, entering together';
+      f.appendChild(line(e.pc, true)); f.appendChild(line(e.rc)); stamp(f, e.s.toFixed(1) + 's' + (e.miss ? ' ≠' : '')); }
+    else { f.className = 'vs-t w' + (e.act ? ' a' : ''); f.textContent = e.w; }
+    return f;
   }
-  /* a predicted frame and the real frame for the same moment, entering the model together */
-  function pairTok(pred, real, sec) {
-    var f = document.createElement('span'); f.className = 'vs-fr pair';
-    f.title = 'predicted (top) and real (bottom) frame at ' + sec.toFixed(1) + ' s, entering together';
-    f.appendChild(line(pred, true)); f.appendChild(line(real)); stamp(f, sec); push(f, FRAME_MS);
+  /* the sequence moves like a conveyor: each new token slides everything left */
+  function push(node, ms) {
+    track.appendChild(node);
+    while (track.children.length > MAXTOK) track.removeChild(track.firstChild);
+    if (reduce) return;
+    var w = node.getBoundingClientRect().width + GAP, cur = 0, m = getComputedStyle(track).transform;
+    if (m && m !== 'none') cur = new DOMMatrixReadOnly(m).m41;
+    track.style.transition = 'none'; track.style.transform = 'translateX(' + (cur + w) + 'px)';
+    void track.offsetWidth;
+    track.style.transition = 'transform ' + ms + 'ms linear'; track.style.transform = 'translateX(0)';
   }
-  function wordTok(w, act) { var t = document.createElement('span'); t.className = 'vs-t w' + (act ? ' a' : ''); t.textContent = w; push(t, 220); }
+  function tick() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.3) saturate(1.2)' }, { filter: 'none' }], { duration: 420, easing: 'ease-out' }); }
+  function sip() { if (!reduce && orb.animate) orb.animate([{ filter: 'brightness(1.22) saturate(1.15)' }, { filter: 'none' }], { duration: 380, easing: 'ease-out' }); }
+  function jolt() { if (!reduce && orb.animate) orb.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 380 }); }
 
   /* geometry of the feedback loop: a clean arch over the model, landing on the tail of the sequence */
-  var P = null;
+  var LP = null;
   function layout() {
     var R = row.getBoundingClientRect(), o = orb.getBoundingClientRect(), s = stream.getBoundingClientRect();
     var r = o.height / 2, cx = o.left - R.left + r, cy = o.top - R.top + r, ro = r + 9, a = -25 * Math.PI / 180;
@@ -212,114 +293,139 @@
     var ex = s.right - R.left - 5, ey = s.top - R.top + 37, top = cy - r - 30;
     loopPath.setAttribute('d', 'M' + sx + ',' + sy + ' C' + (sx + 12) + ',' + top + ' ' + ex + ',' + top + ' ' + ex + ',' + (ey - 11));
     var lg = root.querySelector('#vs-lg'); lg.setAttribute('x1', sx); lg.setAttribute('x2', ex); lg.setAttribute('y1', 0); lg.setAttribute('y2', 0);
-    var L = loopPath.getTotalLength(); P = [];
-    for (var i = 0; i <= 24; i++) { var p = loopPath.getPointAtLength(L * i / 24); P.push([p.x, p.y]); }
-    P.push([ex, ey]);
+    var L = loopPath.getTotalLength(); LP = [];
+    for (var i = 0; i <= 24; i++) { var p = loopPath.getPointAtLength(L * i / 24); LP.push([p.x, p.y]); }
+    LP.push([ex, ey]);
   }
-  /* a generated token travels along the loop, then joins the sequence */
-  function fly(el, ms, done) {
-    if (reduce || !P || !el.animate) { done(); return; }
-    row.appendChild(el);
-    var w = el.offsetWidth / 2, h = el.offsetHeight / 2;
-    var kf = P.map(function (p, i) { return { transform: 'translate(' + (p[0] - w) + 'px,' + (p[1] - h) + 'px) scale(' + (i === 0 ? .5 : i === P.length - 1 ? .7 : 1) + ')', opacity: i === 0 ? 0 : 1 }; });
+  /* a generated token travels along the loop back into the sequence */
+  function fly(node, ms) {
+    if (reduce || !LP || !node.animate) return;
+    row.appendChild(node);
+    var w = node.offsetWidth / 2, h = node.offsetHeight / 2;
+    var kf = LP.map(function (p, i) { return { transform: 'translate(' + (p[0] - w) + 'px,' + (p[1] - h) + 'px) scale(' + (i === 0 ? .5 : i === LP.length - 1 ? .7 : 1) + ')', opacity: i === 0 ? 0 : 1 }; });
     loopSvg.classList.add('on');
-    var a = el.animate(kf, { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)' });
-    a.onfinish = function () { el.remove(); loopSvg.classList.remove('on'); done(); };
+    var a = node.animate(kf, { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)' });
+    a.onfinish = function () { node.remove(); if (!row.querySelector('.vs-ghost')) loopSvg.classList.remove('on'); };
   }
+  function clearGhosts() { row.querySelectorAll('.vs-ghost').forEach(function (g) { g.remove(); }); loopSvg.classList.remove('on'); }
 
-  var timers = [], gen = 0, scene = 0, nextStep = 0, speaking = false, clock = null, frameT = null, curB = 0;
-  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function cancel() { gen++; speaking = false; timers.forEach(clearTimeout); timers = []; row.querySelectorAll('.vs-ghost').forEach(function (g) { g.remove(); }); loopSvg.classList.remove('on'); }
-  function movePill(b) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)'; }
-  function setPill(bi) { curB = bi; root.className = 'vs m' + bi; modeBtns.forEach(function (b) { var m = +b.dataset.m; b.classList.toggle('on', m === bi || (bi === 3 && m === 0)); }); movePill(modeBtns[bi]);
-    pill2.style.width = modeBtns[0].offsetWidth + 'px'; pill2.style.transform = 'translateX(' + (modeBtns[0].offsetLeft - 4) + 'px)'; }
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-
-  /* the camera streams in at the video's pace; while the model is writing text, frames are held back */
-  function frameIn() { if (speaking || video.paused || video.readyState < 2) return; var p = patches(video); if (p) { frameTok(p, video.currentTime); sip(); } }
-
-  function runStep(i) {
-    cancel(); var my = gen, st = STEPS[i], D = video.duration;
-    setPill(st.b);
-    var end = (i + 1 < STEPS.length ? STEPS[i + 1].at : .97) * D;
-    var budget = Math.max(.6, end - video.currentTime) * 1000;           /* everything must fit before the next step */
-    var done = function () { if (my === gen) speaking = false; };
-    if (st.b === 0) {                                                      /* See: only the camera's frames stream in */
-      fut.pause(); futBox.classList.add('off'); words.classList.remove('off'); words.innerHTML = '';
-    } else if (st.b !== 3) {                                               /* Think / Act: text, one token at a time */
-      fut.pause(); futBox.classList.add('off'); words.classList.remove('off'); words.innerHTML = '';
-      var ws = SCENES[scene].words[st.w], k = 0;
-      var iv = Math.min(340, Math.max(160, budget * .85 / ws.length)), flyMs = Math.min(260, iv - 30);
-      speaking = true;
-      (function step() {
-        if (my !== gen) return;
-        if (k >= ws.length) return;                                    /* the text stays up until the next step */
-        var w = ws[k++]; tick();
-        words.insertAdjacentHTML('beforeend', (k > 1 ? ' ' : '') + '<em>' + w + '</em>');
-        var g = document.createElement('span'); g.className = 'vs-ghost vs-gw' + (st.b === 2 ? ' a' : ''); g.textContent = w;
-        fly(g, flyMs, function () { if (my !== gen) return; wordTok(w, st.b === 2); later(step, iv - flyMs); });
-      })();
-    } else {                                                               /* Predict: the next moment; prediction and reality then enter together */
-      words.classList.add('off'); futBox.classList.remove('off');
-      speaking = true;
-      var ROUNDS = 3, rounds = 0, per = budget / ROUNDS;
-      (function round() {
-        if (my !== gen) return;
-        if (rounds++ >= ROUNDS) { done(); return; }
-        var lead = Math.min(.6, per / 1000 * .6), tp = Math.min(video.currentTime + lead, D - .05), t0 = performance.now();
-        var onSeek = function () {
-          fut.removeEventListener('seeked', onSeek);
-          if (my !== gen) return;
-          var exp = patches(fut); play(fut); tick();
-          var g = document.createElement('span'); g.className = 'vs-ghost f';
-          (exp || []).forEach(function (c) { var q = document.createElement('i'); q.style.background = c; g.appendChild(q); });
-          fly(g, 280, function () {});
-          later(function () {
-            if (my !== gen) return;
-            var act = patches(video);
-            if (act && exp) { pairTok(exp, act, video.currentTime); sip(); tick(); }
-            later(round, Math.max(0, per - (performance.now() - t0)));
-          }, Math.max(0, (tp - video.currentTime) * 1000));
-        };
-        fut.pause(); fut.addEventListener('seeked', onSeek);
-        try { fut.currentTime = tp; } catch (e) { onSeek(); }
-      })();
+  /* ---------- rendering any moment t ---------- */
+  var P = null, scene = 0, shown = 0, launched = {}, curB = -1, curStep = -1, futRound = -1, futT = -1;
+  function movePill(p, b) { p.style.width = b.offsetWidth + 'px'; p.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)'; }
+  function setPill(bi) {
+    if (bi === curB) return; curB = bi; root.classList.remove('m0', 'm1', 'm2', 'm3'); root.classList.add('m' + bi);
+    modeBtns.forEach(function (b) { var m = +b.dataset.m; b.classList.toggle('on', m === bi || (bi === 3 && m === 0)); });
+    movePill(pill, modeBtns[bi]); movePill(pill2, modeBtns[0]);
+  }
+  function stepAt(t) { var st = P.st, i = 0; while (i + 1 < st.length && t >= st[i + 1].at * P.D) i++; return i; }
+  function rebuild(idx) {
+    clearGhosts(); track.innerHTML = ''; track.style.transition = 'none'; track.style.transform = 'none';
+    for (var i = Math.max(0, idx - MAXTOK); i < idx; i++) { var n = el(P.ev[i]); n.style.animation = 'none'; track.appendChild(n); }
+    shown = idx; launched = {};
+  }
+  function render(t, live) {
+    if (!P) return;
+    var ev = P.ev, idx = 0; while (idx < ev.length && ev[idx].t <= t) idx++;
+    if (live ? (idx < shown || idx - shown > 3) : idx !== shown) rebuild(idx);   /* jumped: redraw at once, no entrance animation */
+    else for (; shown < idx; shown++) {
+      var e = ev[shown]; push(el(e), e.k === 'w' ? 220 : FRAME * 1000);
+      if (e.k === 'f') sip(); else { tick(); if (e.miss) jolt(); }
     }
+    /* generated tokens leave the model a moment before they land */
+    if (live) for (var j = shown; j < ev.length && ev[j].t - FLY <= t; j++) {
+      var g = ev[j]; if (g.k === 'f' || launched[j]) continue; launched[j] = 1;
+      var gh = document.createElement('span');
+      if (g.k === 'w') { gh.className = 'vs-ghost vs-gw' + (g.act ? ' a' : ''); gh.textContent = g.w; }
+      else { gh.className = 'vs-ghost f'; g.pc.forEach(function (c) { var q = document.createElement('i'); q.style.background = c; gh.appendChild(q); }); }
+      fly(gh, FLY * 1000);
+    }
+    /* the switch, the text written so far, and the predicted view */
+    var si = stepAt(t), s = P.st[si];
+    setPill(s.b);
+    if (s.b === 1 || s.b === 2) {
+      futBox.classList.add('off'); words.classList.remove('off');
+      var said = ev.filter(function (e) { return e.k === 'w' && e.step === si && e.t - FLY <= t; }).map(function (e) { return e.w; });
+      var html = said.map(function (w) { return '<em>' + w + '</em>'; }).join(' ');
+      if (words.innerHTML !== html) words.innerHTML = html;
+    } else if (s.b === 3) {
+      words.classList.add('off'); futBox.classList.remove('off');
+      var rs = ev.filter(function (e) { return e.k === 'p' && e.step === si; }), cur = rs[0];
+      rs.forEach(function (e) { if (t >= e.r0) cur = e; });
+      futBox.classList.toggle('miss', !!(cur && cur.miss && t >= cur.t));
+      if (cur && (si * 10 + cur.r !== futRound || (!live && t !== futT))) { futRound = si * 10 + cur.r; futT = t; var ft = cur.tp - (cur.t - cur.r0) + (t - cur.r0); try { fut.currentTime = Math.max(0, ft); } catch (x) {} }
+      if (live && fut.paused) play(fut); if (!live) fut.pause();
+    } else { words.classList.remove('off'); futBox.classList.add('off'); if (words.innerHTML) words.innerHTML = ''; fut.pause(); }
+    if (si !== curStep) { curStep = si; if (s.b !== 3) futRound = -1; }
+    /* timeline knob */
+    var f = Math.min(1, t / P.D); knob.style.left = (f * 100) + '%'; fill.style.clipPath = 'inset(0 ' + ((1 - f) * 100) + '% 0 0)';
+    scrub.setAttribute('aria-valuenow', Math.round(f * 100));
+  }
+  function drawSegs() {
+    segs.forEach(function (box) {
+      box.innerHTML = '';
+      P.st.forEach(function (s, i) {
+        var a = s.at, e = i + 1 < P.st.length ? P.st[i + 1].at : 1, d = document.createElement('i');
+        d.className = 'vs-seg' + s.b; d.style.left = (a * 100) + '%'; d.style.width = 'calc(' + ((e - a) * 100) + '% - 2px)'; box.appendChild(d);
+      });
+    });
   }
 
-  /* the episode follows the video: each step starts at its moment, and the scene ends with the video */
-  function drive() {
-    var D = video.duration;
-    if (D && !video.paused) while (nextStep < STEPS.length && video.currentTime >= STEPS[nextStep].at * D) runStep(nextStep++);
+  /* ---------- playback ---------- */
+  /* autoplay walks through the scenes; once the viewer takes control, a scene stops at its end so it can be studied */
+  var manual = false;
+  var raf = 0, visible = false, userPaused = false, dragging = false, wasPlaying = false, lastT = 0;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function loop() {
+    raf = requestAnimationFrame(loop);
+    var t = video.currentTime, live = !video.paused && t >= lastT && t - lastT < .5;
+    render(t, live); lastT = t;
   }
-  function startClock() { if (!clock) clock = setInterval(drive, 50); if (!frameT) frameT = setInterval(frameIn, FRAME_MS); }
-  function stopClock() { clearInterval(clock); clock = null; clearInterval(frameT); frameT = null; }
-  video.addEventListener('ended', function () { cancel(); later(function () { setScene((scene + 1) % SCENES.length); }, 900); });
+  function start() { if (!raf) raf = requestAnimationFrame(loop); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function setPaused(p) { root.classList.toggle('paused', p); playBtn.setAttribute('aria-label', p ? 'play' : 'pause'); }
+  function resume() { if (visible && !userPaused && !dragging && P) { play(video); setPaused(false); } }
+  video.addEventListener('ended', function () {
+    fut.pause(); setPaused(true);
+    if (!manual && !dragging) setTimeout(function () { if (!manual && !userPaused) setScene((scene + 1) % SCENES.length); }, 900);
+  });
 
   function setScene(s) {
-    cancel(); scene = s; nextStep = 0;
-    track.innerHTML = ''; track.style.transition = 'none'; track.style.transform = 'none';   /* a new scene starts a fresh sequence */
+    scene = s; P = null; curB = -1; curStep = -1; futRound = -1; lastT = 0;
     sceneBtns.forEach(function (b) { b.classList.toggle('on', +b.dataset.s === s); });
-    words.innerHTML = ''; futBox.classList.add('off'); words.classList.remove('off'); setPill(0);
-    video.src = BASE + SCENES[s].src; fut.src = video.src;
-    video.currentTime = 0; play(video); layout(); startClock();
+    track.innerHTML = ''; words.innerHTML = ''; futBox.classList.add('off'); futBox.classList.remove('miss'); clearGhosts();
+    build(s).then(function (p) { if (scene !== s) return; P = p; shown = 0; video.src = p.url; fut.src = p.url; drawSegs(); layout(); render(0, false); resume(); start(); });
+    if (s + 1 < SCENES.length) setTimeout(function () { build(s + 1); }, 1500);
   }
-  /* jump to that step: the video seeks to the step's moment */
-  modeBtns.forEach(function (b) { b.addEventListener('click', function () {
-    var i = 0; while (i < STEPS.length && STEPS[i].b !== +b.dataset.m) i++;
-    if (!video.duration) return;
-    cancel(); nextStep = i; video.currentTime = STEPS[i].at * video.duration; play(video);
-  }); });
-  sceneBtns.forEach(function (b) { b.addEventListener('click', function () { setScene(+b.dataset.s); }); });
-  window.addEventListener('resize', function () { layout(); movePill(modeBtns[curB]); });
+  function seek(t) { if (!P) return; t = Math.max(0, Math.min(P.D - .02, t)); video.currentTime = t; lastT = t; render(t, false); }
+
+  /* drag or click the timeline */
+  function tAt(x) { var r = scrub.getBoundingClientRect(); return (x - r.left) / r.width * (P ? P.D : 0); }
+  scrub.addEventListener('pointerdown', function (e) {
+    if (!P) return; manual = true; dragging = true; wasPlaying = !video.paused; video.pause(); fut.pause(); try { scrub.setPointerCapture(e.pointerId); } catch (x) {} seek(tAt(e.clientX));
+  });
+  scrub.addEventListener('pointermove', function (e) { if (dragging) seek(tAt(e.clientX)); });
+  var endDrag = function () { if (!dragging) return; dragging = false; if (wasPlaying) resume(); };
+  scrub.addEventListener('pointerup', endDrag); scrub.addEventListener('pointercancel', endDrag);
+  scrub.addEventListener('keydown', function (e) {
+    if (!P) return; var d = e.key === 'ArrowRight' ? .5 : e.key === 'ArrowLeft' ? -.5 : 0;
+    if (d) { e.preventDefault(); manual = true; seek(video.currentTime + d); }
+  });
+  playBtn.addEventListener('click', function () {
+    manual = true;
+    if (video.paused) { userPaused = false; if (P && video.currentTime >= P.D - .05) seek(0); resume(); }
+    else { userPaused = true; video.pause(); fut.pause(); setPaused(true); }
+  });
+  sceneBtns.forEach(function (b) { b.addEventListener('click', function () { manual = true; userPaused = false; setScene(+b.dataset.s); }); });
+  window.addEventListener('resize', function () { layout(); if (curB >= 0) { movePill(pill, modeBtns[curB]); movePill(pill2, modeBtns[0]); } });
 
   /* start when scrolled into view; pause everything when it leaves */
   var started = false;
   function onView(vis) {
+    visible = vis;
     if (vis && !started) { started = true; setScene(0); return; }
     if (!started) return;
-    if (vis) { play(video); layout(); startClock(); }
-    else { video.pause(); fut.pause(); stopClock(); }
+    if (vis) { layout(); resume(); start(); }
+    else { video.pause(); fut.pause(); stop(); }
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onView(es[0].isIntersecting); }, { threshold: .25 }).observe(root);
   else onView(true);
