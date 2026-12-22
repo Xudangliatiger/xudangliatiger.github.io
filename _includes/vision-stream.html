@@ -75,7 +75,7 @@
 .vs-words em { font-style: normal; animation: vs-fade .3s ease both; }
 @keyframes vs-fade { from { opacity: 0; } to { opacity: 1; } }
 /* the autoregressive loop: every generated token is fed back to the end of the sequence */
-.vs-loop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.vs svg.vs-loop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .vs-loop-path { fill: none; stroke: url(#vs-lg); stroke-width: 1.75; stroke-linecap: round; opacity: .55; transition: opacity .25s, stroke-width .25s; }
 .vs-loop.on .vs-loop-path { opacity: 1; stroke-width: 2.25; }
 .vs-loop .vs-ah path { fill: var(--loop); stroke: var(--loop); stroke-width: 1; stroke-linejoin: round; }
@@ -104,10 +104,16 @@
 .vs-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: 999px; background: linear-gradient(135deg, #5b8cff, #7c5cff); box-shadow: 0 4px 14px rgba(91,92,255,.35); transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), background .35s, box-shadow .35s; }
 @media (max-width: 640px) {
   .vs-card { padding: 24px 14px 18px; }
-  .vs-row { gap: 10px; }
-  .vs-cam, .vs-fut { width: 84px; height: 84px; }
-  .vs-cam .vs-gridlines { background-size: 21px 21px; }
-  .vs-result { flex-basis: 86px; height: 84px; } .vs-words { width: 86px; font-size: 13px; }
+  .vs-row { gap: 8px; padding-bottom: 42px; }
+  .vs-eye { display: block; }
+  .vs-scenes { position: absolute; left: 0; right: 0; bottom: 0; justify-content: center; }   /* the scene names get their own line */
+  .vs-scenes button { white-space: nowrap; }
+  .vs-cam, .vs-fut { width: 72px; height: 72px; }
+  .vs-cam .vs-gridlines { background-size: 18px 18px; }
+  .vs-t:not(.w) { width: 4px; height: 6px; border-radius: 1.5px; }
+  .vs-orb { width: 44px; height: 44px; }
+  .vs-arrow { display: none; }
+  .vs-result { flex-basis: 78px; height: 72px; } .vs-words { width: 78px; font-size: 13px; }
   .vs-mode { padding: 7px 11px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .vs-t, .vs-orb, .vs-words em, .vs-core::before { animation: none; } }

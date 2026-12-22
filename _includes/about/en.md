@@ -418,6 +418,7 @@
   .post-container .pub-fold > summary.pub-category::after { transition: none; animation: none !important; }
 }
 .post-container .pub-fold-body { padding: 0 24px; margin: 0 -24px; }
+@media (max-width: 640px) { .post-container .pub-fold-body { padding: 0 15px; margin: 0 -15px; } }  /* never wider than the screen */
 .post-container .pub-fold > summary.pub-category small {
   color: #6e6e73; font-size: 13px; font-weight: 500; line-height: 1.2;
 }
@@ -534,6 +535,34 @@
   66%      { box-shadow: -12px 8px 40px rgba(244, 114, 182, 0.42), 12px 8px 40px rgba(110, 231, 183, 0.32), 0 14px 44px rgba(125, 211, 252, 0.32), 0 6px 15px rgba(0, 0, 0, 0.08); }
 }
 @media (prefers-reduced-motion: reduce) { .post-container .paper-card.diamond-card:hover { animation: none; } }
+/* the same card as a quiet sheet of clear glass: almost white, a bright thin rim, a hint of colour at the edges */
+.post-container .paper-card.glass-card, .post-container .paper-card.glass-card:hover {
+  position: relative; border: 0; border-radius: 22px; animation: none;
+  background: linear-gradient(135deg, rgba(232,244,255,.75) 0%, rgba(255,255,255,.9) 38%, rgba(255,255,255,.9) 64%, rgba(243,236,255,.75) 100%);
+  box-shadow: inset 0 1.5px 1px #fff, inset 0 0 14px rgba(255,255,255,.9), inset 0 -8px 18px -12px rgba(120,150,230,.30),
+              0 0 0 1px rgba(110,130,190,.13), 0 10px 30px rgba(90,110,180,.13), 0 2px 6px rgba(40,50,90,.05);
+}
+.post-container .paper-card.glass-card:hover {
+  box-shadow: inset 0 1.5px 1px #fff, inset 0 0 14px rgba(255,255,255,.9), inset 0 -8px 18px -12px rgba(120,150,230,.38),
+              0 0 0 1px rgba(110,130,190,.16), 0 16px 40px rgba(90,110,180,.19), 0 3px 8px rgba(40,50,90,.06);
+}
+/* light catching the rim, stronger at two opposite corners */
+.paper-card.glass-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(125deg, rgba(125,195,255,.75) 0%, rgba(255,255,255,.9) 22%, rgba(255,255,255,.2) 50%, rgba(255,255,255,.9) 78%, rgba(190,160,255,.7) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* with WebGL2 the sheet gets real thickness and refraction (js/glass-card.js); the style above is the fallback */
+.post-container .paper-card.glass-on, .post-container .paper-card.glass-on:hover { background: none; box-shadow: none; transition: transform .2s ease; }
+.paper-card.glass-on::after { display: none; }
+.paper-card.glass-on .glass-skin { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); max-width: none; margin: 0; pointer-events: none; }
+.paper-card.glass-on .card-content { position: relative; z-index: 1; padding: 4px 8px; }
+/* text hierarchy by size, weight and opacity of one ink, not by extra colours or italics */
+.post-container .paper-card.glass-on h4 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; margin-bottom: 10px; }
+.post-container .paper-card.glass-on .authors { font-size: 15px; color: rgba(29,29,31,.78); }
+.post-container .paper-card.glass-on .authors strong { font-weight: 600; color: #1d1d1f; }
+.post-container .paper-card.glass-on .venue { font-size: 14px; font-style: normal; font-weight: 500; color: rgba(29,29,31,.72); }
 </style>
 
 
@@ -665,7 +694,7 @@ Harbin, Heilongjiang, P. R. China
 <details class="pub-fold is-open" open>
 <summary class="pub-category tier-diamond">Visual Autoregression <small>(2025 – present)</small><span class="fold-hint" data-show="Show 3 papers" data-hide="Hide"></span></summary>
 <div class="pub-fold-body">
-  <div class="paper-card diamond-card">
+  <div class="paper-card diamond-card glass-card">
     <div class="card-content">
     <h4>Nothing but Pixels for Image Generation</h4>
     <div class="authors"> <strong>Dongli Xu</strong>, Matthew B. Blaschko</div>
@@ -897,6 +926,7 @@ Harbin, Heilongjiang, P. R. China
   });
 })();
 </script>
+<script src="{{ site.baseurl }}/js/glass-card.js?v=39"></script>
 
 ## Grants & Funding
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
