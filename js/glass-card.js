@@ -1,6 +1,6 @@
 /* A paper card made of one flat sheet of clear glass (.glass-card) lying on a sheet of pixels. The glass has no colour
    of its own: the middle is transparent, and the rim bends, stretches and splits the coloured pixels behind it.
-   The pixels change slowly at rest; under the pointer they all gather into the Mona Lisa. Plain WebGL2; without it the card keeps its normal style. Pauses off-screen. */
+   The pixels change slowly at rest; under the pointer, or in view on a phone, they gather into the Mona Lisa. Plain WebGL2; without it the card keeps its normal style. Pauses off-screen. */
 (function () {
   /* liquid light: bands, folds and pools of colour */
   var FLOW = `
@@ -136,9 +136,10 @@
     [[2, 0], [2, 8], [3, 16], [2, 28]].forEach(function (a, i) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[0], gl.FLOAT, false, 36, a[1]); gl.vertexAttribDivisor(i, 1); });
     card.insertBefore(cv, card.firstChild); card.classList.add('glass-on');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var w = 0, h = 0, dpr = 1, raf = 0, hover = 0, lift = 0, gen = 0, posX = -9999, want = 0, time = 7, last = 0, on = !window.IntersectionObserver;
+    var w = 0, h = 0, dpr = 1, raf = 0, hover = 0, lift = 0, gen = 0, posX = -9999, posY = 91, tall = false, seen = false, touch = !!window.matchMedia && matchMedia('(hover: none)').matches, want = 0, time = 7, last = 0, on = !window.IntersectionObserver;
     function size() {
-      w = card.offsetWidth; h = card.offsetHeight; posX = w > 640 ? Math.floor((w / 2 - 34) / 13) * 13 - 156 : -9999;   /* beside the text; no room for it on a phone */
+      w = card.offsetWidth; h = card.offsetHeight; tall = w <= 640; card.classList.toggle('glass-tall', tall); h = card.offsetHeight;
+      posX = tall ? -78 : Math.floor((w / 2 - 34) / 13) * 13 - 156; posY = tall ? Math.floor((h / 2 - 24) / 13) * 13 : 91;   /* beside the text, or above it on a phone */
       dpr = Math.min(2, window.devicePixelRatio || 1); if (!w) return;
       
       /* on a narrow screen the glow only gets the room beside the card, so it never widens the page */
@@ -173,9 +174,10 @@
       for (var i = 0; i < N; i++) order.push(i);
       order.sort(function (a, b) { return rnd(a, 3) - rnd(b, 3); });
       for (i = 0; i < N; i++) {
-        var c = order[i], col = c % COLS, row = Math.floor(c / COLS), hm = homes[i % homes.length], side = Math.min(col, COLS - 1 - col), out1 = 0;
+        var c = order[i], col = c % COLS, row = Math.floor(c / COLS), hm = homes[i % homes.length], side = Math.min(col, COLS - 1 - col), end = Math.min(row, ROWS - 1 - row), out1 = 0, out2 = 0;
         if (rnd(c, 9) > .22 + side * .17) out1 = (col < COLS / 2 ? -1 : 1) * Math.floor(1 + rnd(c, 13) * 7);      /* the sides stay loose */
-        out.set([hm[1], hm[2], posX + (col + out1 + .5) * T, 91 - (row + .5) * T, pic.charCodeAt(c * 3) / 255, pic.charCodeAt(c * 3 + 1) / 255, pic.charCodeAt(c * 3 + 2) / 255, rnd(i, 21), rnd(i % homes.length, 5)], i * 9);
+        if (rnd(c, 17) > .22 + end * .17) out2 = (row < ROWS / 2 ? -1 : 1) * Math.floor(1 + rnd(c, 19) * (tall ? 5 : 7));   /* so do the top and bottom; beside the text they drift out past the glass */
+        out.set([hm[1], hm[2], posX + (col + out1 + .5) * T, posY - (row + out2 + .5) * T, pic.charCodeAt(c * 3) / 255, pic.charCodeAt(c * 3 + 1) / 255, pic.charCodeAt(c * 3 + 2) / 255, rnd(i, 21), rnd(i % homes.length, 5)], i * 9);
       }
       for (i = N; i < N + extra; i++) out.set([0, 0, 1e6, 0, 0, 0, 0, rnd(i, 31), rnd(i, 47)], i * 9);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, out, gl.STATIC_DRAW);
@@ -206,7 +208,13 @@
       if (on && !reduce) kick(); else last = 0;
     }
     function kick() { if (!raf) raf = requestAnimationFrame(draw); }
-    function light(v) { return function () { want = v; kick(); }; }
+    /* a mouse calls the picture by hovering. On a touch screen or a narrow page it comes when the card is well in view, and a tap toggles it */
+    function auto() { return touch || tall; }
+    function light(v) { return function () { if (!auto()) { want = v; kick(); } }; }
+    card.addEventListener('click', function () { if (auto()) { want = want ? 0 : 1; kick(); } });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].intersectionRatio >= .5; if (auto()) { want = seen ? 1 : 0; kick(); }
+    }, { rootMargin: '-18% 0px -18% 0px', threshold: [0, .5] }).observe(card);
     card.addEventListener('pointerenter', light(1)); card.addEventListener('pointerleave', light(0)); card.addEventListener('pointercancel', light(0));
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) kick(); }).observe(card);
     if (window.ResizeObserver) new ResizeObserver(function () { size(); kick(); }).observe(card); else window.addEventListener('resize', function () { size(); kick(); });

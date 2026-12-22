@@ -558,6 +558,7 @@
 .paper-card.glass-on::after { display: none; }
 .paper-card.glass-on .glass-skin { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); max-width: none; margin: 0; pointer-events: none; }
 .paper-card.glass-on .card-content { position: relative; z-index: 1; padding: 4px 8px; }
+.paper-card.glass-on.glass-tall .card-content { padding-top: 224px; }   /* narrow card: room for the picture above the text */
 /* every paper title, on glass or not */
 .post-container .paper-card h4 { font-size: 20px; line-height: 1.28; font-weight: 600; letter-spacing: -.012em; color: #2c2c30; margin-bottom: 10px; }
 </style>
@@ -923,7 +924,7 @@ Harbin, Heilongjiang, P. R. China
   });
 })();
 </script>
-<script src="{{ site.baseurl }}/js/glass-card.js?v=39"></script>
+<script src="{{ site.baseurl }}/js/glass-card.js?v=42"></script>
 
 ## Grants & Funding
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
