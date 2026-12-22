@@ -575,11 +575,9 @@ He has gained industry research experience at [SAIS](https://www.sais.com.cn/) a
 </div>
 
 ---
-## Research Vision
+## Research Interests
 
 Generally, I want to build **one model** that can **see, think, act, and predict**: a single network, trained only to **predict the next token**, in which vision, language, and action are all tokens of one sequence.
-
-{% include vision-stream.html %}
 
 Specifically, I am interested in:
 {: style="margin-bottom: 4px;"}
