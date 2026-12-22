@@ -558,11 +558,8 @@
 .paper-card.glass-on::after { display: none; }
 .paper-card.glass-on .glass-skin { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); max-width: none; margin: 0; pointer-events: none; }
 .paper-card.glass-on .card-content { position: relative; z-index: 1; padding: 4px 8px; }
-/* text hierarchy by size, weight and opacity of one ink, not by extra colours or italics */
-.post-container .paper-card.glass-on h4 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; margin-bottom: 10px; }
-.post-container .paper-card.glass-on .authors { font-size: 15px; color: rgba(29,29,31,.78); }
-.post-container .paper-card.glass-on .authors strong { font-weight: 600; color: #1d1d1f; }
-.post-container .paper-card.glass-on .venue { font-size: 14px; font-style: normal; font-weight: 500; color: rgba(29,29,31,.72); }
+/* every paper title, on glass or not */
+.post-container .paper-card h4 { font-size: 20px; line-height: 1.28; font-weight: 600; letter-spacing: -.012em; color: #2c2c30; margin-bottom: 10px; }
 </style>
 
 
