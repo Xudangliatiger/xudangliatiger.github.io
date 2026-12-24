@@ -72,7 +72,7 @@
   var FS = `#version 300 es
   precision highp float;
   uniform vec2 uRes, uHalf; uniform float uDpr, uHover, uLift, uT; uniform sampler2D uScene; out vec4 o;
-  const float R = 22.0, LENS = 22.0;                      /* corner radius, width of the lens band (px) */
+  const float R = 22.0, LENS = 36.0;                      /* corner radius, width of the curved rim (px) */
 ` + FLOW + `  float box(vec2 p) { vec2 q = abs(p) - uHalf + R; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - R; }
   float soft(vec2 p, float dy, float blur) { return 1.0 / (1.0 + exp(3.4 * box(p + vec2(0.0, dy)) / blur)); }   /* like a CSS box-shadow */
   vec4 halo(vec2 p) {
@@ -101,17 +101,29 @@
     float cov = clamp(0.5 - d * uDpr, 0.0, 1.0);
     vec4 page = over(sh, ink(behind(p) * 0.62 * smoothstep(30.0, 2.0, d)));
     if (cov <= 0.0) { o = page; return; }
-    const vec2 e = vec2(0.5, 0.0);
-    vec2 g = vec2(box(p + e.xy) - box(p - e.xy), box(p + e.yx) - box(p - e.yx)); g /= max(length(g), 0.001);
+    /* how deep in the lens band we are; the power makes the bend follow the round corner without a crease, however wide the band */
+    vec2 u = clamp(1.0 - (uHalf - abs(p)) / LENS, 0.0, 1.0); float k = -1.0 / log2(1.0 - 0.2929 * R / LENS);
+    float s = pow(pow(u.x, k) + pow(u.y, k), 1.0 / k);
+    vec2 g = sign(p) * pow(u, vec2(k - 1.0)); g /= max(length(g), 0.00001);
     /* clear and undistorted in the middle; the rim is a lens that stretches the pixels behind it and splits their colours */
-    float x = clamp(-d / LENS, 0.0, 1.0), bend = 1.0 - sqrt(1.0 - (1.0 - x) * (1.0 - x)), bow = 25.0 * bend, band = smoothstep(0.0, 0.5, bend);
+    float x = clamp(1.0 - s, 0.0, 1.0), bend = 1.0 - sqrt(1.0 - (1.0 - x) * (1.0 - x)), band = smoothstep(0.0, 0.5, bend);
+    /* one surface for both: the rim is a rounded shoulder, height = (1 - u^3)^(1/3). Its slope gives, by Snell's law, how far the view shifts */
+    float u3 = pow(clamp(1.0 - x, 0.0, 0.999), 3.0), slope = atan(pow(u3 / (1.0 - u3), 0.6667));
+    float bow = (pow(1.0 - u3, 0.3333) + 0.8) * LENS * tan(slope - asin(sin(slope) / 1.5));
     vec3 a = vec3(0.0);
     for (int i = 0; i < 4; i++) {                            /* slightly soft, as through thick glass */
       vec2 q = p + vec2(-g.y, g.x) * (float(i) - 1.5) * 1.3 * band - g * (float(i) - 1.5) * 1.2 * band;
       a += 0.25 * vec3(behind(q - g * bow * 0.80).r, behind(q - g * bow).g, behind(q - g * bow * 1.20).b);
     }
+    /* highlight: it starts at the very edge, where the rim is steepest and mirrors most (Fresnel), and fades inwards; brightest at two opposite corners.
+       It takes colour away, so a soft shade on its inner side makes it show on white too */
+    vec2 v = max(uHalf - R - abs(p), 0.0); v = sqrt(v * v + 100.0) - 10.0; float az = dot(g, vec2(-0.7071, 0.7071));
+    float lit = exp(-(1.0 - abs(az)) / 0.40 - v.x / 70.0 - v.y / 28.0) * mix(0.85, 1.0, smoothstep(-0.5, 0.5, az));
+    float mirror = pow(1.0 - cos(slope), 2.6), off = slope - 0.62;
     a *= mix(0.92, 1.75, band); a += vec3(0.085, 0.055, 0.012) * band;
-    a += vec3(0.16, 0.115, 0.03) * smoothstep(1.8, 0.4, abs(d + 0.6));                     /* the thin edge of the sheet */
+    a += vec3(0.16, 0.115, 0.03) * smoothstep(1.8, 0.4, abs(d + 0.6)) * (1.0 - lit);       /* the thin edge of the sheet */
+    a += vec3(0.24, 0.16, 0.04) * lit * exp(-off * off / 0.07);
+    a *= 1.0 - clamp(1.9 * lit * mirror, 0.0, 1.0);
     o = mix(page, ink(a), cov);
   }`;
   /* Mona Lisa (public domain, via Wikimedia Commons), redrawn in the card's six colours as 36 x 42 RGB pixels */
