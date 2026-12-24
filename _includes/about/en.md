@@ -922,7 +922,7 @@ Harbin, Heilongjiang, P. R. China
   });
 })();
 </script>
-<script src="{{ site.baseurl }}/js/glass-card.js?v=57"></script>
+<script src="{{ site.baseurl }}/js/glass-card.js?v=63"></script>
 
 ## Grants & Funding
 - **EuroHPC AI Factory for Science and Collaborative EU Projects** — [PixelGen: High-Resolution Pixel-Space Generation with Diffusion and Autoregression](https://www.eurohpc-ju.europa.eu/pixelgen-high-resolution-pixel-space-generation-diffusion-and-autoregression_en), 160,000 A100 GPU hours on Leonardo BOOSTER `2026 – 2027`
